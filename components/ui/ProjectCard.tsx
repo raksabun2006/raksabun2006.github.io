@@ -231,7 +231,7 @@ function ProjectSchematicPreview({
     );
   }
 
-  if (type === "letter-management") {
+  if (type === "mart-system") {
     return (
       <svg
         viewBox="0 0 420 210"
@@ -241,136 +241,90 @@ function ProjectSchematicPreview({
         aria-hidden="true"
       >
         <rect width="420" height="210" fill="#090B11" />
-        {/* Incoming / Outgoing Pipeline */}
-        <rect
-          x="26"
-          y="40"
-          width="104"
-          height="52"
-          fill="#111319"
-          stroke={color}
-          strokeOpacity="0.6"
-        />
-        <text x="78" y="62" textAnchor="middle" fill={color} fontSize="8" fontFamily="monospace">
-          INCOMING
-        </text>
-        <text x="78" y="76" textAnchor="middle" fill="#A1A6B4" fontSize="7" fontFamily="monospace">
-          LETTERS
-        </text>
-
-        <rect
-          x="26"
-          y="118"
-          width="104"
-          height="52"
-          fill="#111319"
-          stroke="rgba(88,230,255,0.45)"
-        />
-        <text x="78" y="140" textAnchor="middle" fill="#58E6FF" fontSize="8" fontFamily="monospace">
-          OUTGOING
-        </text>
-        <text x="78" y="154" textAnchor="middle" fill="#A1A6B4" fontSize="7" fontFamily="monospace">
-          DISPATCH
-        </text>
-
         <path
-          d="M130 66 H166 V105 H182 M130 144 H166 V105 H182 M268 105 H300"
+          d="M0 42H420 M0 84H420 M0 126H420 M0 168H420 M84 0V210 M168 0V210 M252 0V210 M336 0V210"
+          stroke="rgba(245,245,247,0.035)"
+        />
+        {/* Next.js Client Layer */}
+        <rect
+          x="24"
+          y="46"
+          width="102"
+          height="118"
+          fill="#111319"
+          stroke="#58E6FF"
+          strokeOpacity="0.5"
+        />
+        <text x="75" y="76" textAnchor="middle" fill="#58E6FF" fontSize="8" fontFamily="monospace">
+          NEXT.JS
+        </text>
+        <text x="75" y="92" textAnchor="middle" fill="#F5F5F7" fontSize="7.5" fontFamily="monospace">
+          ECOMMERCE
+        </text>
+        <text x="75" y="106" textAnchor="middle" fill="#A1A6B4" fontSize="7" fontFamily="monospace">
+          &amp; BUSINESS UI
+        </text>
+        <rect x="40" y="124" width="70" height="6" fill="rgba(88,230,255,0.35)" />
+        <rect x="40" y="138" width="54" height="5" fill="rgba(245,245,247,0.18)" />
+
+        {/* Connectors */}
+        <path
+          d="M126 105 H162 M260 105 H292 M260 105 L276 105 L276 62 L292 62 M260 105 L276 105 L276 148 L292 148"
           stroke={color}
           strokeOpacity="0.7"
           strokeWidth="1.4"
         />
 
+        {/* Spring Boot REST API Core */}
         <rect
-          x="182"
-          y="64"
-          width="86"
-          height="82"
+          x="162"
+          y="58"
+          width="98"
+          height="94"
           fill="#131726"
           stroke={color}
-          strokeWidth="1.4"
+          strokeWidth="1.5"
         />
-        <text x="225" y="96" textAnchor="middle" fill="#F5F5F7" fontSize="8.5" fontFamily="monospace">
-          LARAVEL
+        <text x="211" y="92" textAnchor="middle" fill="#F5F5F7" fontSize="8.5" fontFamily="monospace">
+          SPRING BOOT
         </text>
-        <text x="225" y="111" textAnchor="middle" fill={color} fontSize="7.5" fontFamily="monospace">
-          RBAC CORE
+        <text x="211" y="108" textAnchor="middle" fill={color} fontSize="7.5" fontFamily="monospace">
+          REST API
         </text>
-        <text x="225" y="125" textAnchor="middle" fill="#A1A6B4" fontSize="7" fontFamily="monospace">
-          MYSQL
+        <text x="211" y="124" textAnchor="middle" fill="#A1A6B4" fontSize="7" fontFamily="monospace">
+          JAVA CORE
         </text>
 
+        {/* PostgreSQL + AWS Infrastructure */}
         <rect
-          x="300"
-          y="58"
-          width="94"
-          height="94"
+          x="292"
+          y="36"
+          width="104"
+          height="52"
           fill="#111319"
-          stroke="rgba(255,128,107,0.55)"
-        />
-        <text x="347" y="92" textAnchor="middle" fill="#FF806B" fontSize="8.5" fontFamily="monospace">
-          AWS S3
-        </text>
-        <text x="347" y="108" textAnchor="middle" fill="#F5F5F7" fontSize="7.5" fontFamily="monospace">
-          PRIVATE
-        </text>
-        <text x="347" y="122" textAnchor="middle" fill="#A1A6B4" fontSize="7" fontFamily="monospace">
-          ATTACHMENTS
-        </text>
-      </svg>
-    );
-  }
-
-  if (type === "maff-schedule") {
-    return (
-      <svg
-        viewBox="0 0 420 210"
-        className="h-full w-full"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <rect width="420" height="210" fill="#090B11" />
-        {/* Schedule Queue Panel */}
-        <rect
-          x="26"
-          y="30"
-          width="196"
-          height="150"
-          fill="#111319"
-          stroke="rgba(245,245,247,0.1)"
-        />
-        <text x="42" y="52" fill={color} fontSize="8.5" fontFamily="monospace">
-          SCHEDULE DISPATCHER
-        </text>
-        <rect x="42" y="66" width="164" height="24" fill="#171A26" stroke={color} strokeOpacity="0.5" />
-        <rect x="52" y="75" width="96" height="5" fill="rgba(245,245,247,0.75)" />
-        <circle cx="192" cy="78" r="3.5" fill={color} />
-
-        <rect x="42" y="100" width="164" height="24" fill="#131621" stroke="rgba(245,245,247,0.09)" />
-        <rect x="52" y="109" width="110" height="5" fill="rgba(245,245,247,0.35)" />
-
-        <rect x="42" y="134" width="164" height="24" fill="#131621" stroke="rgba(245,245,247,0.09)" />
-        <rect x="52" y="143" width="84" height="5" fill="rgba(245,245,247,0.28)" />
-
-        {/* Dispatch line to Telegram Bot */}
-        <path d="M222 105 H272" stroke={color} strokeWidth="1.5" strokeDasharray="4 3" />
-        <rect
-          x="272"
-          y="58"
-          width="122"
-          height="94"
-          fill="#121622"
-          stroke="#58E6FF"
+          stroke={color}
           strokeOpacity="0.6"
         />
-        <text x="333" y="92" textAnchor="middle" fill="#58E6FF" fontSize="8.5" fontFamily="monospace">
-          TELEGRAM BOT
+        <text x="344" y="59" textAnchor="middle" fill="#F5F5F7" fontSize="8" fontFamily="monospace">
+          POSTGRESQL
         </text>
-        <text x="333" y="109" textAnchor="middle" fill="#F5F5F7" fontSize="8" fontFamily="monospace">
-          REALTIME ALERT
+        <text x="344" y="73" textAnchor="middle" fill={color} fontSize="7" fontFamily="monospace">
+          DATABASE
         </text>
-        <text x="333" y="125" textAnchor="middle" fill="#A1A6B4" fontSize="7" fontFamily="monospace">
-          LARAVEL + MYSQL
+
+        <rect
+          x="292"
+          y="122"
+          width="104"
+          height="52"
+          fill="#111319"
+          stroke="rgba(255,128,107,0.6)"
+        />
+        <text x="344" y="145" textAnchor="middle" fill="#FF806B" fontSize="8.5" fontFamily="monospace">
+          AWS
+        </text>
+        <text x="344" y="159" textAnchor="middle" fill="#A1A6B4" fontSize="7" fontFamily="monospace">
+          INFRASTRUCTURE
         </text>
       </svg>
     );
@@ -531,7 +485,7 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
               {project.highlightsLabel}
             </span>
             <ul className="mt-2.5 space-y-1.5">
-              {project.highlights.slice(0, featured ? 4 : 3).map((item) => (
+              {project.highlights.map((item) => (
                 <li
                   key={item}
                   className="flex items-start gap-2.5 text-xs leading-relaxed text-[#D0D4E0]"

@@ -27,7 +27,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: "Java", role: "Core Backend Language", tag: "JVM" },
       { name: "Spring Boot", role: "Enterprise Microservices & APIs", tag: "FRAMEWORK" },
       { name: "Spring Security", role: "Auth, RBAC & Token Protection", tag: "SECURITY" },
-      { name: "Laravel", role: "Monolithic Web & Document Systems", tag: "PHP" },
+      { name: "Laravel", role: "Full-Stack Web & Backend Applications", tag: "PHP" },
       { name: "REST APIs", role: "Contract-First Service Interfaces", tag: "PROTOCOL" },
     ],
   },

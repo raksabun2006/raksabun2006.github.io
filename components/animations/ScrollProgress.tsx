@@ -9,10 +9,9 @@ const SECTIONS = [
   { id: "home", label: "00 // HERO", next: "#about" },
   { id: "about", label: "01 // ABOUT", next: "#skills" },
   { id: "skills", label: "02 // STACK", next: "#projects" },
-  { id: "projects", label: "03 // WORKS", next: "#experience" },
-  { id: "experience", label: "04 // EXP", next: "#education" },
-  { id: "education", label: "05 // EDU", next: "#contact" },
-  { id: "contact", label: "06 // LINK", next: "#home" },
+  { id: "projects", label: "03 // WORKS", next: "#education" },
+  { id: "education", label: "04 // EDU", next: "#contact" },
+  { id: "contact", label: "05 // LINK", next: "#home" },
 ] as const;
 
 export function ScrollProgress() {

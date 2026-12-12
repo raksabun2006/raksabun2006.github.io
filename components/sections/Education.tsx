@@ -1,5 +1,5 @@
 import { GraduationCap, MapPin } from "lucide-react";
-import { EDUCATION } from "@/data/experience";
+import { EDUCATION } from "@/data/education";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/animations/Reveal";
 import { cn } from "@/lib/utils";
@@ -9,7 +9,7 @@ export function Education() {
     <section
       id="education"
       aria-labelledby="education-heading"
-      className="relative border-t border-white/[0.06] bg-[#08090D] py-24 sm:py-28 lg:py-32"
+      className="relative border-t border-white/[0.06] bg-[#0A0B10] py-24 sm:py-28 lg:py-32"
     >
       <div className="tech-grid-fine pointer-events-none absolute inset-0 opacity-35" />
 
@@ -17,7 +17,7 @@ export function Education() {
         <Reveal>
           <SectionHeading
             headingId="education-heading"
-            eyebrow="05 // FOUNDATIONS"
+            eyebrow="04 // FOUNDATIONS"
             title="EDUCATION & LEARNING"
             description="Computer science fundamentals paired with intensive enterprise software engineering training."
           />

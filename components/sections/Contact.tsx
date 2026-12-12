@@ -12,7 +12,7 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative overflow-hidden border-t border-white/[0.06] bg-[#0A0B10] py-24 sm:py-28 lg:py-36"
+      className="relative overflow-hidden border-t border-white/[0.06] bg-[#08090D] py-24 sm:py-28 lg:py-36"
     >
       {/* Subtle architectural glow */}
       <div

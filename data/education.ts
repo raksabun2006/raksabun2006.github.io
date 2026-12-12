@@ -1,14 +1,3 @@
-export interface ExperienceItem {
-  id: string;
-  organization: string;
-  organizationFull: string;
-  role: string;
-  location: string;
-  summary: string;
-  focusAreas: string[];
-  technologies: string[];
-}
-
 export interface EducationItem {
   id: string;
   code: string;
@@ -19,30 +8,6 @@ export interface EducationItem {
   highlights: string[];
   accent: "cyan" | "purple";
 }
-
-export const EXPERIENCES: ExperienceItem[] = [
-  {
-    id: "maff",
-    organization: "MAFF",
-    organizationFull: "Ministry of Agriculture, Forestry and Fisheries",
-    role: "Software Developer",
-    location: "Phnom Penh, Cambodia",
-    summary:
-      "Working on practical internal software systems with a strong emphasis on backend engineering, structured application development, and real-world operational reliability.",
-    focusAreas: [
-      "Software development for practical institutional workflows and daily operations",
-      "Application development covering web interfaces and internal business applications",
-      "Backend engineering focused on data integrity, access control, and API integration",
-      "Practical system implementation from database design through reliable deployment",
-    ],
-    technologies: [
-      "Software Development",
-      "Application Development",
-      "Backend Engineering",
-      "System Implementation",
-    ],
-  },
-];
 
 export const EDUCATION: EducationItem[] = [
   {

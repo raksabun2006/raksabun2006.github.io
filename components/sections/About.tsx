@@ -2,7 +2,7 @@
 
 import { Cpu, Database, Lock, Cloud, GraduationCap, Compass } from "lucide-react";
 import { SITE_PROFILE } from "@/data/profile";
-import { EDUCATION } from "@/data/experience";
+import { EDUCATION } from "@/data/education";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/animations/Reveal";
 

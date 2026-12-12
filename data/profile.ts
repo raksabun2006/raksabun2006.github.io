@@ -119,7 +119,7 @@ export const SITE_PROFILE: SiteProfile = {
       "Focused on backend engineering with Java, Spring Boot, PostgreSQL, and cloud-native tooling—bridging robust server-side systems with clean modern web and mobile interfaces.",
   },
   contact: {
-    eyebrow: "06 // ESTABLISH CONNECTION",
+    eyebrow: "05 // ESTABLISH CONNECTION",
     title: "LET'S BUILD SOMETHING GREAT.",
     description:
       "Have an interesting project or opportunity? Let's connect and create something meaningful.",
@@ -131,5 +131,5 @@ export const NAV_ITEMS = [
   { label: "About", href: "#about", id: "about" },
   { label: "Skills", href: "#skills", id: "skills" },
   { label: "Projects", href: "#projects", id: "projects" },
-  { label: "Experience", href: "#experience", id: "experience" },
+  { label: "Education", href: "#education", id: "education" },
 ] as const;

@@ -16,8 +16,8 @@ const DeveloperScene = dynamic(
     loading: () => (
       <div className="flex h-full w-full items-center justify-center">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-12 w-12 animate-spin rounded-full border border-white/10 border-t-[#58E6FF]" />
-          <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#666C7C]">
+          <div className="h-12 w-12 animate-spin rounded-full border-2 border-slate-900/10 border-t-[#0284C7]" />
+          <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#64748B]">
             INITIALIZING 3D STAGE
           </span>
         </div>
@@ -82,7 +82,6 @@ export function Hero() {
           );
       }
 
-      // Connected ScrollTrigger parallax out of hero
       gsap.to(section, {
         scrollTrigger: {
           trigger: section,
@@ -106,10 +105,10 @@ export function Hero() {
       aria-label="Hero showcase"
       className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden pt-20 pb-8 lg:min-h-[100svh] lg:pt-24 lg:pb-10"
     >
-      {/* Architectural Grid, Ambient Lighting & Floating Particles */}
+      {/* Architectural Grid, Bright Studio Lighting & Particles */}
       <BackgroundGrid />
 
-      {/* Central 3D Developer Character Stage (Full-bleed behind HUD on desktop, dedicated top stage on mobile) */}
+      {/* Central 3D Developer Character Stage */}
       <div
         ref={stageRef}
         data-hero-stage
@@ -117,10 +116,10 @@ export function Hero() {
       >
         <DeveloperScene scrollProgressRef={scrollProgressRef} />
 
-        {/* Subtle circular HUD crosshair ring framing the 3D zone on desktop */}
+        {/* Subtle circular architectural guide ring */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 hidden h-[440px] w-[440px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/[0.04] lg:block xl:h-[520px] xl:w-[520px]"
+          className="pointer-events-none absolute top-1/2 left-1/2 hidden h-[440px] w-[440px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-slate-900/[0.06] lg:block xl:h-[520px] xl:w-[520px]"
         />
       </div>
 

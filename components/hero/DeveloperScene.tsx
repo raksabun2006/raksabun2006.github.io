@@ -53,16 +53,16 @@ function ResponsiveCameraRig({
   useEffect(() => {
     const width = size.width;
     if (width < 640) {
-      camera.position.set(0, 0.15, 5.6);
-      onScaleChange(0.92);
+      camera.position.set(0, 0.12, 5.7);
+      onScaleChange(0.88);
     } else if (width < 1024) {
-      camera.position.set(0, 0.18, 5.25);
-      onScaleChange(0.98);
+      camera.position.set(0, 0.14, 5.4);
+      onScaleChange(0.92);
     } else {
-      camera.position.set(0, 0.2, 4.95);
-      onScaleChange(1.06);
+      camera.position.set(0, 0.16, 5.35);
+      onScaleChange(0.96);
     }
-    camera.lookAt(0, 0.05, 0);
+    camera.lookAt(0, 0.04, 0);
   }, [camera, size.width, onScaleChange]);
 
   return null;
@@ -72,11 +72,10 @@ function StaticDeveloperFallback() {
   return (
     <div
       role="img"
-      aria-label="Stylized futuristic 3D developer centerpiece"
+      aria-label="Stylized ceramic-white futuristic 3D developer centerpiece"
       className="relative flex h-full w-full items-center justify-center"
     >
       <div className="relative flex h-[320px] w-[320px] items-center justify-center sm:h-[420px] sm:w-[420px]">
-        {/* Glowing concentric orbital SVG */}
         <svg
           viewBox="0 0 400 400"
           className="h-full w-full"
@@ -84,95 +83,97 @@ function StaticDeveloperFallback() {
           xmlns="http://www.w3.org/2000/svg"
         >
           <defs>
-            <radialGradient id="devAura" cx="50%" cy="45%" r="50%">
-              <stop offset="0%" stopColor="#58E6FF" stopOpacity="0.28" />
-              <stop offset="55%" stopColor="#9B70FF" stopOpacity="0.12" />
-              <stop offset="100%" stopColor="#08090D" stopOpacity="0" />
+            <radialGradient id="devAuraLight" cx="50%" cy="45%" r="50%">
+              <stop offset="0%" stopColor="#0EA5E9" stopOpacity="0.22" />
+              <stop offset="55%" stopColor="#7C3AED" stopOpacity="0.1" />
+              <stop offset="100%" stopColor="#F8FAFC" stopOpacity="0" />
             </radialGradient>
-            <linearGradient id="hoodGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#252A3D" />
-              <stop offset="100%" stopColor="#10131C" />
+            <linearGradient
+              id="shellGradLight"
+              x1="0%"
+              y1="0%"
+              x2="100%"
+              y2="100%"
+            >
+              <stop offset="0%" stopColor="#FFFFFF" />
+              <stop offset="100%" stopColor="#E2E8F0" />
             </linearGradient>
           </defs>
-          <circle cx="200" cy="200" r="180" fill="url(#devAura)" />
+          <circle cx="200" cy="200" r="175" fill="url(#devAuraLight)" />
           <ellipse
             cx="200"
-            cy="210"
-            rx="155"
-            ry="62"
-            stroke="#58E6FF"
-            strokeOpacity="0.35"
-            strokeWidth="1.2"
-            transform="rotate(-14 200 210)"
-          />
-          <ellipse
-            cx="200"
-            cy="210"
-            rx="165"
-            ry="58"
-            stroke="#9B70FF"
-            strokeOpacity="0.3"
-            strokeWidth="1"
-            transform="rotate(16 200 210)"
-          />
-          {/* Hoodie silhouette */}
-          <path
-            d="M126 318 C126 244, 152 214, 200 214 C248 214, 274 244, 274 318 Z"
-            fill="url(#hoodGrad)"
-            stroke="#58E6FF"
+            cy="206"
+            rx="145"
+            ry="54"
+            stroke="#0284C7"
             strokeOpacity="0.45"
-            strokeWidth="1.5"
+            strokeWidth="1.2"
+            transform="rotate(-14 200 206)"
           />
-          {/* Hood cowl */}
+          <ellipse
+            cx="200"
+            cy="206"
+            rx="155"
+            ry="50"
+            stroke="#7C3AED"
+            strokeOpacity="0.38"
+            strokeWidth="1"
+            transform="rotate(16 200 206)"
+          />
+          {/* Aerodynamic ceramic torso */}
           <path
-            d="M150 165 C150 112, 250 112, 250 165 C250 202, 232 216, 200 216 C168 216, 150 202, 150 165 Z"
-            fill="#171B26"
-            stroke="#9B70FF"
-            strokeOpacity="0.55"
+            d="M140 310 C140 245, 160 220, 200 220 C240 220, 260 245, 260 310 Z"
+            fill="url(#shellGradLight)"
+            stroke="#0F172A"
+            strokeOpacity="0.16"
             strokeWidth="1.5"
           />
-          {/* Visor */}
+          {/* Ceramic helmet head */}
           <rect
-            x="166"
-            y="152"
-            width="68"
-            height="22"
-            rx="4"
-            fill="#0A192E"
-            stroke="#58E6FF"
+            x="146"
+            y="108"
+            width="108"
+            height="92"
+            rx="44"
+            fill="url(#shellGradLight)"
+            stroke="#0F172A"
+            strokeOpacity="0.18"
+            strokeWidth="1.5"
+          />
+          {/* Obsidian glass visor + glowing cyan eyes */}
+          <rect
+            x="158"
+            y="130"
+            width="84"
+            height="44"
+            rx="14"
+            fill="#081426"
+            stroke="#0284C7"
             strokeWidth="1.6"
           />
-          <line
-            x1="176"
-            y1="163"
-            x2="224"
-            y2="163"
-            stroke="#58E6FF"
-            strokeOpacity="0.85"
-            strokeWidth="2"
-          />
-          {/* Futuristic Laptop */}
+          <rect x="174" y="143" width="16" height="18" rx="6" fill="#38BDF8" />
+          <rect x="210" y="143" width="16" height="18" rx="6" fill="#38BDF8" />
+          {/* Holo-deck & crystal */}
           <polygon
-            points="146,274 254,274 242,324 158,324"
-            fill="#141824"
-            stroke="#58E6FF"
-            strokeOpacity="0.65"
-            strokeWidth="1.4"
+            points="154,284 246,284 236,304 164,304"
+            fill="#CBD5E1"
+            stroke="#0284C7"
+            strokeWidth="1.3"
           />
           <polygon
-            points="192,299 200,291 208,299 200,307"
-            fill="none"
-            stroke="#58E6FF"
-            strokeWidth="1.4"
+            points="200,242 216,260 200,278 184,260"
+            fill="#38BDF8"
+            fillOpacity="0.35"
+            stroke="#0284C7"
+            strokeWidth="1.5"
           />
-          {/* Pedestal halo */}
           <ellipse
             cx="200"
-            cy="346"
-            rx="94"
-            ry="14"
-            stroke="#58E6FF"
-            strokeOpacity="0.55"
+            cy="336"
+            rx="82"
+            ry="12"
+            stroke="#0284C7"
+            strokeOpacity="0.5"
             strokeWidth="1.2"
           />
         </svg>
@@ -198,7 +199,7 @@ function detectWebGLSupport(): boolean {
 export function DeveloperScene({ scrollProgressRef }: DeveloperSceneProps) {
   const reducedMotion = useReducedMotion();
   const [webglReady] = useState<boolean>(() => detectWebGLSupport());
-  const [characterScale, setCharacterScale] = useState(1.04);
+  const [characterScale, setCharacterScale] = useState(0.96);
 
   if (!webglReady) {
     return <StaticDeveloperFallback />;
@@ -210,8 +211,8 @@ export function DeveloperScene({ scrollProgressRef }: DeveloperSceneProps) {
     <CanvasErrorBoundary fallback={<StaticDeveloperFallback />}>
       <div className="relative h-full w-full">
         <Canvas
-          dpr={[1, 1.5]}
-          camera={{ position: [0, 0.2, 4.95], fov: 36, near: 0.1, far: 40 }}
+          dpr={[1, 1.75]}
+          camera={{ position: [0, 0.16, 5.35], fov: 34, near: 0.1, far: 40 }}
           gl={{
             antialias: true,
             alpha: true,
@@ -221,68 +222,66 @@ export function DeveloperScene({ scrollProgressRef }: DeveloperSceneProps) {
         >
           <ResponsiveCameraRig onScaleChange={setCharacterScale} />
 
-          {/* Procedural Studio Environment — zero external HDRI fetches */}
+          {/* Clean High-Key Photography Studio Softbox Environment */}
           <Environment resolution={128} frames={1}>
             <Lightformer
               form="rect"
-              intensity={2.4}
-              color="#58E6FF"
-              position={[-4, 2, -2]}
-              scale={[4, 6, 1]}
+              intensity={2.8}
+              color="#FFFFFF"
+              position={[0, 5.5, 3]}
+              scale={[9, 6, 1]}
               target={[0, 0, 0]}
             />
             <Lightformer
               form="rect"
               intensity={2.2}
-              color="#9B70FF"
-              position={[4, 2.5, -2]}
+              color="#38BDF8"
+              position={[-4.8, 2, -1.2]}
+              scale={[4, 6, 1]}
+              target={[0, 0, 0]}
+            />
+            <Lightformer
+              form="rect"
+              intensity={2.1}
+              color="#A78BFA"
+              position={[4.8, 2.2, -1.2]}
               scale={[4, 6, 1]}
               target={[0, 0, 0]}
             />
             <Lightformer
               form="ring"
-              intensity={1.6}
-              color="#E8F2FF"
-              position={[0, 5, 2]}
+              intensity={1.5}
+              color="#FFFFFF"
+              position={[0, -3.5, 2]}
               scale={[5, 5, 1]}
-              target={[0, 0, 0]}
-            />
-            <Lightformer
-              form="rect"
-              intensity={1.4}
-              color="#FF806B"
-              position={[3.5, -2, 2.5]}
-              scale={[3, 2, 1]}
               target={[0, 0, 0]}
             />
           </Environment>
 
           {/* Studio 3-Point & Rim Lighting */}
-          <ambientLight intensity={0.42} color="#B8C8F0" />
+          <ambientLight intensity={0.78} color="#F8FAFC" />
           <directionalLight
-            position={[1.8, 3.6, 4.2]}
-            intensity={1.45}
-            color="#F0F5FF"
+            position={[2.4, 4.4, 4.8]}
+            intensity={1.65}
+            color="#FFFFFF"
+          />
+          <directionalLight
+            position={[-2.6, 2.4, 3.2]}
+            intensity={0.55}
+            color="#E0F2FE"
           />
           <pointLight
-            position={[-2.8, 1.5, -1.8]}
-            color="#58E6FF"
-            intensity={8.5}
+            position={[-3.0, 1.5, -1.5]}
+            color="#0EA5E9"
+            intensity={5.8}
             distance={8}
             decay={2}
           />
           <pointLight
-            position={[2.9, 1.2, -1.6]}
-            color="#9B70FF"
-            intensity={8.0}
+            position={[3.0, 1.3, -1.4]}
+            color="#7C3AED"
+            intensity={5.4}
             distance={8}
-            decay={2}
-          />
-          <pointLight
-            position={[2.1, -1.2, 2.2]}
-            color="#FF806B"
-            intensity={3.6}
-            distance={6}
             decay={2}
           />
 
@@ -295,22 +294,22 @@ export function DeveloperScene({ scrollProgressRef }: DeveloperSceneProps) {
 
           {!reducedMotion ? (
             <Sparkles
-              count={26}
-              scale={[4.2, 3.6, 2.8]}
-              size={1.6}
+              count={24}
+              scale={[3.4, 3.2, 2.4]}
+              size={1.7}
               speed={0.28}
-              opacity={0.45}
-              color="#58E6FF"
+              opacity={0.48}
+              color="#0284C7"
             />
           ) : null}
 
           <ContactShadows
-            position={[0, -1.42, 0]}
-            opacity={0.45}
-            scale={5.2}
+            position={[0, -1.26, 0]}
+            opacity={0.26}
+            scale={4.6}
             blur={2.4}
             far={2.6}
-            color="#04060B"
+            color="#0F172A"
           />
         </Canvas>
       </div>

@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
-  <rect width="1200" height="630" fill="#08090D" />
+  <rect width="1200" height="630" fill="#F8FAFC" />
   <defs>
-    <radialGradient id="ogGlow" cx="68%" cy="48%" r="48%">
-      <stop offset="0%" stop-color="#58E6FF" stop-opacity="0.22" />
-      <stop offset="50%" stop-color="#9B70FF" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="#08090D" stop-opacity="0" />
+    <radialGradient id="ogGlowLight" cx="68%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.18" />
+      <stop offset="50%" stop-color="#7C3AED" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0" />
     </radialGradient>
   </defs>
-  <rect width="1200" height="630" fill="url(#ogGlow)" />
-  <path d="M0 105H1200 M0 210H1200 M0 315H1200 M0 420H1200 M0 525H1200 M150 0V630 M300 0V630 M450 0V630 M600 0V630 M750 0V630 M900 0V630 M1050 0V630" stroke="rgba(245,245,247,0.05)" stroke-width="1" />
-  <rect x="48" y="48" width="1104" height="534" stroke="rgba(245,245,247,0.12)" stroke-width="1" />
-  <path d="M48 76V48H76" stroke="#58E6FF" stroke-width="2.5" />
-  <path d="M1152 554V582H1124" stroke="#9B70FF" stroke-width="2.5" />
+  <rect width="1200" height="630" fill="url(#ogGlowLight)" />
+  <path d="M0 105H1200 M0 210H1200 M0 315H1200 M0 420H1200 M0 525H1200 M150 0V630 M300 0V630 M450 0V630 M600 0V630 M750 0V630 M900 0V630 M1050 0V630" stroke="rgba(15,23,42,0.05)" stroke-width="1" />
+  <rect x="48" y="48" width="1104" height="534" fill="#FFFFFF" fill-opacity="0.72" stroke="rgba(15,23,42,0.12)" stroke-width="1" />
+  <path d="M48 76V48H76" stroke="#0284C7" stroke-width="3" />
+  <path d="M1152 554V582H1124" stroke="#7C3AED" stroke-width="3" />
 
-  <text x="96" y="138" fill="#58E6FF" font-family="monospace" font-size="22" letter-spacing="6">RAKSA.DEV // BACKEND DEVELOPER</text>
-  <text x="96" y="255" fill="#F5F5F7" font-family="sans-serif" font-weight="700" font-size="78">BUN RAKSA</text>
-  <text x="96" y="340" fill="none" stroke="#58E6FF" stroke-width="2" font-family="sans-serif" font-weight="700" font-size="68">BUILD. CREATE. INNOVATE.</text>
-  <text x="96" y="420" fill="#A1A6B4" font-family="monospace" font-size="20">JAVA / SPRING BOOT / POSTGRESQL / NEXT.JS / DOCKER / AWS</text>
-  <text x="96" y="520" fill="#666C7C" font-family="monospace" font-size="18">PHNOM PENH, CAMBODIA  •  HTTPS://BUNRAKSA.GITHUB.IO/</text>
+  <text x="96" y="138" fill="#0284C7" font-family="monospace" font-weight="600" font-size="22" letter-spacing="6">RAKSA.DEV // BACKEND DEVELOPER</text>
+  <text x="96" y="255" fill="#0B0E17" font-family="sans-serif" font-weight="700" font-size="78">BUN RAKSA</text>
+  <text x="96" y="340" fill="none" stroke="#0284C7" stroke-width="2" font-family="sans-serif" font-weight="700" font-size="68">BUILD. CREATE. INNOVATE.</text>
+  <text x="96" y="420" fill="#475569" font-family="monospace" font-size="20">JAVA / SPRING BOOT / POSTGRESQL / NEXT.JS / DOCKER / AWS</text>
+  <text x="96" y="520" fill="#64748B" font-family="monospace" font-size="18">PHNOM PENH, CAMBODIA  •  HTTPS://BUNRAKSA.GITHUB.IO/</text>
 </svg>

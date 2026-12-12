@@ -8,9 +8,9 @@ export function Projects() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="relative border-t border-white/[0.06] bg-[#08090D] py-24 sm:py-28 lg:py-32"
+      className="relative border-t border-slate-900/[0.07] bg-white py-24 sm:py-28 lg:py-32"
     >
-      <div className="tech-grid-bg pointer-events-none absolute inset-0 opacity-35" />
+      <div className="tech-grid-bg pointer-events-none absolute inset-0 opacity-45" />
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <Reveal>
@@ -20,9 +20,9 @@ export function Projects() {
             title="SELECTED WORKS"
             description="Backend systems, full-stack business platforms, cybersecurity tools, and mobile ecommerce applications."
             rightSlot={
-              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#666C7C]">
+              <div className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-[#64748B]">
                 INDEX{" // "}
-                <span className="text-[#58E6FF]">
+                <span className="text-[#0284C7]">
                   0{PROJECTS.length} PROJECTS
                 </span>
               </div>

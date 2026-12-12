@@ -29,28 +29,28 @@ const ACCENT_STYLES: Record<
   { border: string; text: string; badge: string; dot: string }
 > = {
   cyan: {
-    border: "hover:border-[#58E6FF]/55",
-    text: "text-[#58E6FF]",
-    badge: "border-[#58E6FF]/30 bg-[#58E6FF]/[0.07] text-[#58E6FF]",
-    dot: "bg-[#58E6FF] shadow-[0_0_8px_#58E6FF]",
+    border: "hover:border-[#0284C7]/55",
+    text: "text-[#0284C7]",
+    badge: "border-[#0284C7]/25 bg-[#0284C7]/[0.07] text-[#0284C7]",
+    dot: "bg-[#0284C7]",
   },
   blue: {
-    border: "hover:border-[#527BFF]/55",
-    text: "text-[#527BFF]",
-    badge: "border-[#527BFF]/30 bg-[#527BFF]/[0.07] text-[#527BFF]",
-    dot: "bg-[#527BFF] shadow-[0_0_8px_#527BFF]",
+    border: "hover:border-[#2563EB]/55",
+    text: "text-[#2563EB]",
+    badge: "border-[#2563EB]/25 bg-[#2563EB]/[0.07] text-[#2563EB]",
+    dot: "bg-[#2563EB]",
   },
   purple: {
-    border: "hover:border-[#9B70FF]/55",
-    text: "text-[#9B70FF]",
-    badge: "border-[#9B70FF]/30 bg-[#9B70FF]/[0.07] text-[#9B70FF]",
-    dot: "bg-[#9B70FF] shadow-[0_0_8px_#9B70FF]",
+    border: "hover:border-[#7C3AED]/55",
+    text: "text-[#7C3AED]",
+    badge: "border-[#7C3AED]/25 bg-[#7C3AED]/[0.07] text-[#7C3AED]",
+    dot: "bg-[#7C3AED]",
   },
   orange: {
-    border: "hover:border-[#FF806B]/55",
-    text: "text-[#FF806B]",
-    badge: "border-[#FF806B]/30 bg-[#FF806B]/[0.07] text-[#FF806B]",
-    dot: "bg-[#FF806B] shadow-[0_0_8px_#FF806B]",
+    border: "hover:border-[#EA580C]/55",
+    text: "text-[#EA580C]",
+    badge: "border-[#EA580C]/25 bg-[#EA580C]/[0.07] text-[#EA580C]",
+    dot: "bg-[#EA580C]",
   },
 };
 
@@ -66,7 +66,7 @@ export function TechStack() {
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="relative border-t border-white/[0.06] bg-[#0A0B10] py-24 sm:py-28 lg:py-32"
+      className="relative border-t border-slate-900/[0.07] bg-[#F8FAFC] py-24 sm:py-28 lg:py-32"
     >
       <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <Reveal>
@@ -87,10 +87,10 @@ export function TechStack() {
                   aria-selected={selectedCategory === "all"}
                   onClick={() => setSelectedCategory("all")}
                   className={cn(
-                    "border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors cursor-pointer",
+                    "border px-3 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.2em] transition-colors cursor-pointer",
                     selectedCategory === "all"
-                      ? "border-[#58E6FF] bg-[#58E6FF]/15 text-[#F5F5F7]"
-                      : "border-white/10 bg-[#111319] text-[#A1A6B4] hover:border-white/25 hover:text-[#F5F5F7]"
+                      ? "border-[#0B0E17] bg-[#0B0E17] text-white"
+                      : "border-slate-900/12 bg-white text-[#475569] hover:border-[#0284C7] hover:text-[#0B0E17]"
                   )}
                 >
                   All
@@ -103,10 +103,10 @@ export function TechStack() {
                     aria-selected={selectedCategory === category.id}
                     onClick={() => setSelectedCategory(category.id)}
                     className={cn(
-                      "border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors cursor-pointer",
+                      "border px-3 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.2em] transition-colors cursor-pointer",
                       selectedCategory === category.id
-                        ? "border-[#58E6FF] bg-[#58E6FF]/15 text-[#F5F5F7]"
-                        : "border-white/10 bg-[#111319] text-[#A1A6B4] hover:border-white/25 hover:text-[#F5F5F7]"
+                        ? "border-[#0B0E17] bg-[#0B0E17] text-white"
+                        : "border-slate-900/12 bg-white text-[#475569] hover:border-[#0284C7] hover:text-[#0B0E17]"
                     )}
                   >
                     {category.title}
@@ -146,27 +146,27 @@ export function TechStack() {
               >
                 <div>
                   {/* Category Header */}
-                  <div className="flex items-start justify-between gap-4 border-b border-white/[0.08] pb-4">
+                  <div className="flex items-start justify-between gap-4 border-b border-slate-900/[0.08] pb-4">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center border border-white/10 bg-[#08090D]">
+                      <div className="flex h-10 w-10 items-center justify-center border border-slate-900/10 bg-[#F8FAFC]">
                         <Icon className={cn("h-4.5 w-4.5", style.text)} />
                       </div>
                       <div>
-                        <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#666C7C]">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#64748B]">
                           {category.code}
                         </span>
-                        <h3 className="text-lg font-semibold tracking-tight text-[#F5F5F7]">
+                        <h3 className="text-lg font-semibold tracking-tight text-[#0B0E17]">
                           {category.title}
                         </h3>
                       </div>
                     </div>
 
-                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#666C7C]">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#64748B]">
                       {category.items.length} TOOLS
                     </span>
                   </div>
 
-                  <p className="mt-4 text-xs leading-relaxed text-[#A1A6B4]">
+                  <p className="mt-4 text-xs leading-relaxed text-[#475569]">
                     {category.description}
                   </p>
 
@@ -183,9 +183,9 @@ export function TechStack() {
                     {category.items.map((item) => (
                       <div
                         key={item.name}
-                        className="group flex items-center justify-between gap-3 border border-white/[0.07] bg-[#08090D]/80 px-3.5 py-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/20 hover:bg-[#111319]"
+                        className="group flex items-center justify-between gap-3 border border-slate-900/[0.08] bg-[#F8FAFC]/90 px-3.5 py-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-900/20 hover:bg-white hover:shadow-xs"
                       >
-                        <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="flex min-w-0 items-center gap-2.5">
                           <span
                             aria-hidden="true"
                             className={cn(
@@ -194,10 +194,10 @@ export function TechStack() {
                             )}
                           />
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-medium text-[#F5F5F7]">
+                            <p className="truncate text-sm font-medium text-[#0B0E17]">
                               {item.name}
                             </p>
-                            <p className="truncate text-[11px] text-[#666C7C]">
+                            <p className="truncate text-[11px] text-[#64748B]">
                               {item.role}
                             </p>
                           </div>
@@ -205,7 +205,7 @@ export function TechStack() {
 
                         <span
                           className={cn(
-                            "shrink-0 border px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.18em]",
+                            "shrink-0 border px-2 py-0.5 font-mono text-[9px] font-medium uppercase tracking-[0.18em]",
                             style.badge
                           )}
                         >

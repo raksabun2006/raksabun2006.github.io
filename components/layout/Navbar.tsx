@@ -65,8 +65,8 @@ export function Navbar() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
         scrolled
-          ? "border-b border-white/[0.09] bg-[#08090D]/85 backdrop-blur-xl"
-          : "border-b border-white/[0.05] bg-[#08090D]/45 backdrop-blur-md"
+          ? "border-b border-slate-900/[0.09] bg-white/88 shadow-[0_8px_30px_-18px_rgba(15,23,42,0.16)] backdrop-blur-xl"
+          : "border-b border-slate-900/[0.06] bg-[#F8FAFC]/75 backdrop-blur-md"
       )}
     >
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:h-[72px] lg:px-10">
@@ -76,18 +76,18 @@ export function Navbar() {
           aria-label="RAKSA.DEV Home"
           className="group flex items-center gap-3"
         >
-          <span className="relative flex h-7 w-7 items-center justify-center border border-[#58E6FF]/50 bg-[#111319] transition-colors group-hover:border-[#58E6FF]">
-            <span className="h-2 w-2 bg-[#58E6FF] shadow-[0_0_12px_#58E6FF]" />
+          <span className="relative flex h-7 w-7 items-center justify-center border border-[#0284C7]/45 bg-white shadow-xs transition-colors group-hover:border-[#0284C7]">
+            <span className="h-2 w-2 bg-[#0284C7] shadow-[0_0_8px_rgba(2,132,199,0.55)]" />
             <span
               aria-hidden="true"
-              className="absolute -top-px -right-px h-1.5 w-1.5 border-t border-r border-[#9B70FF]"
+              className="absolute -top-px -right-px h-1.5 w-1.5 border-t border-r border-[#7C3AED]"
             />
           </span>
           <div className="flex flex-col">
-            <span className="font-mono text-sm font-semibold tracking-[0.22em] text-[#F5F5F7] transition-colors group-hover:text-[#58E6FF]">
+            <span className="font-mono text-sm font-semibold tracking-[0.22em] text-[#0B0E17] transition-colors group-hover:text-[#0284C7]">
               {SITE_PROFILE.brand}
             </span>
-            <span className="hidden font-mono text-[9px] tracking-[0.24em] text-[#666C7C] sm:block">
+            <span className="hidden font-mono text-[9px] tracking-[0.24em] text-[#64748B] sm:block">
               BACKEND // ARCHITECTURE
             </span>
           </div>
@@ -96,7 +96,7 @@ export function Navbar() {
         {/* Center: Primary Navigation */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden items-center gap-1 border border-white/[0.07] bg-[#101116]/70 px-2 py-1 lg:flex"
+          className="hidden items-center gap-1 border border-slate-900/[0.08] bg-white/80 px-2 py-1 shadow-xs lg:flex"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = isHome && activeSection === item.id;
@@ -107,16 +107,16 @@ export function Navbar() {
                 href={resolvedHref}
                 onClick={(e) => handleNavClick(e, item.href)}
                 className={cn(
-                  "relative px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] transition-colors",
+                  "relative px-4 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.2em] transition-colors",
                   isActive
-                    ? "text-[#58E6FF]"
-                    : "text-[#A1A6B4] hover:text-[#F5F5F7]"
+                    ? "text-[#0284C7]"
+                    : "text-[#475569] hover:text-[#0B0E17]"
                 )}
               >
                 {isActive ? (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-2 -bottom-1 h-[1.5px] bg-[#58E6FF] shadow-[0_0_10px_#58E6FF]"
+                    className="absolute inset-x-2 -bottom-1 h-[2px] bg-[#0284C7]"
                   />
                 ) : null}
                 {item.label}
@@ -132,7 +132,7 @@ export function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Bun Raksa on GitHub"
-            className="flex h-10 w-10 items-center justify-center border border-white/10 bg-[#111319]/80 text-[#A1A6B4] transition-all duration-200 hover:border-[#58E6FF]/70 hover:text-[#58E6FF] hover:shadow-[0_0_16px_rgba(88,230,255,0.2)]"
+            className="flex h-10 w-10 items-center justify-center border border-slate-900/12 bg-white text-[#475569] transition-all duration-200 hover:border-[#0284C7] hover:text-[#0284C7] hover:shadow-[0_6px_18px_-8px_rgba(2,132,199,0.35)]"
           >
             <GitHubIcon className="h-4 w-4" />
           </a>
@@ -154,7 +154,7 @@ export function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Bun Raksa on GitHub"
-            className="flex h-9 w-9 items-center justify-center border border-white/10 bg-[#111319]/80 text-[#A1A6B4] hover:border-[#58E6FF]/70 hover:text-[#58E6FF]"
+            className="flex h-9 w-9 items-center justify-center border border-slate-900/12 bg-white text-[#475569] hover:border-[#0284C7] hover:text-[#0284C7]"
           >
             <GitHubIcon className="h-4 w-4" />
           </a>
@@ -164,7 +164,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="flex h-9 w-9 items-center justify-center border border-white/15 bg-[#111319]/90 text-[#F5F5F7] transition-colors hover:border-[#58E6FF]/70"
+            className="flex h-9 w-9 items-center justify-center border border-slate-900/15 bg-white text-[#0B0E17] transition-colors hover:border-[#0284C7]"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -181,7 +181,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.28, ease: MOTION_EASE }}
-            className="overflow-hidden border-t border-white/[0.08] bg-[#08090D]/96 backdrop-blur-xl lg:hidden"
+            className="overflow-hidden border-t border-slate-900/[0.08] bg-white/96 backdrop-blur-xl lg:hidden"
           >
             <div className="mx-auto flex max-w-[1440px] flex-col gap-1 px-4 py-5 sm:px-6">
               {NAV_ITEMS.map((item, idx) => {
@@ -193,16 +193,14 @@ export function Navbar() {
                     href={resolvedHref}
                     onClick={(e) => handleNavClick(e, item.href)}
                     className={cn(
-                      "flex items-center justify-between border-b border-white/[0.05] px-2 py-3 font-mono text-xs uppercase tracking-[0.22em] transition-colors",
+                      "flex items-center justify-between border-b border-slate-900/[0.06] px-2 py-3 font-mono text-xs font-medium uppercase tracking-[0.22em] transition-colors",
                       isActive
-                        ? "text-[#58E6FF]"
-                        : "text-[#A1A6B4] hover:text-[#F5F5F7]"
+                        ? "text-[#0284C7]"
+                        : "text-[#475569] hover:text-[#0B0E17]"
                     )}
                   >
                     <span>{item.label}</span>
-                    <span className="text-[10px] text-[#666C7C]">
-                      0{idx}
-                    </span>
+                    <span className="text-[10px] text-[#64748B]">0{idx}</span>
                   </a>
                 );
               })}

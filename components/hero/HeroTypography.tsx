@@ -11,9 +11,9 @@ export function HeroTypography() {
       <div className="mb-3 flex items-center gap-3">
         <span
           aria-hidden="true"
-          className="h-px w-8 bg-gradient-to-r from-[#58E6FF] to-transparent sm:w-12"
+          className="h-[1.5px] w-8 bg-gradient-to-r from-[#0284C7] to-transparent sm:w-12"
         />
-        <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#A1A6B4] sm:text-xs">
+        <p className="font-mono text-[10px] font-medium uppercase tracking-[0.3em] text-[#475569] sm:text-xs">
           {subHeadline}
         </p>
       </div>
@@ -22,7 +22,7 @@ export function HeroTypography() {
       <div className="flex flex-col leading-[0.88] tracking-[-0.04em]">
         <span
           data-hero-word
-          className="block text-[3.1rem] font-bold uppercase text-[#F5F5F7] sm:text-[4.2rem] lg:text-[4.8rem] xl:text-[5.5rem]"
+          className="block text-[3.1rem] font-bold uppercase text-[#0B0E17] sm:text-[4.2rem] lg:text-[4.8rem] xl:text-[5.5rem]"
         >
           {headlineLines[0]}
         </span>
@@ -42,10 +42,10 @@ export function HeroTypography() {
 
       {/* Decorative architectural accent bar */}
       <div className="mt-4 flex items-center gap-2">
-        <span className="h-[2px] w-16 bg-[#58E6FF]" />
-        <span className="h-[2px] w-6 bg-[#527BFF]" />
-        <span className="h-[2px] w-3 bg-[#9B70FF]" />
-        <span className="h-[2px] w-1.5 bg-[#FF806B]" />
+        <span className="h-[2.5px] w-16 bg-[#0284C7]" />
+        <span className="h-[2.5px] w-6 bg-[#2563EB]" />
+        <span className="h-[2.5px] w-3 bg-[#7C3AED]" />
+        <span className="h-[2.5px] w-1.5 bg-[#EA580C]" />
       </div>
     </div>
   );

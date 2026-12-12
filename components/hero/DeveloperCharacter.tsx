@@ -1,8 +1,14 @@
 "use client";
 
-import { Suspense, useMemo, useRef, type MutableRefObject } from "react";
+import {
+  Suspense,
+  useEffect,
+  useMemo,
+  useRef,
+  type MutableRefObject,
+} from "react";
 import { useFrame } from "@react-three/fiber";
-import { Float, useGLTF } from "@react-three/drei";
+import { Float, RoundedBox, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 
 export interface DeveloperCharacterProps {
@@ -19,9 +25,238 @@ function GlbDeveloperModel({ modelUrl }: { modelUrl: string }) {
 }
 
 /**
- * Stylized procedural 3D futuristic developer character.
- * Designed as a studio-lit sculptural centerpiece that can seamlessly
- * be replaced later by configuring SITE_PROFILE.characterModelPath.
+ * Generates a crisp high-DPI CanvasTexture for a floating translucent code card.
+ */
+function createCodeCardTexture(variant: "api" | "arch"): THREE.CanvasTexture {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 320;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return new THREE.CanvasTexture(canvas);
+
+  // Clean frosted white card surface
+  ctx.fillStyle = "rgba(255, 255, 255, 0.96)";
+  ctx.fillRect(0, 0, 512, 320);
+
+  // Subtle architectural grid
+  ctx.strokeStyle = "rgba(15, 23, 42, 0.05)";
+  ctx.lineWidth = 1;
+  for (let x = 0; x <= 512; x += 32) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, 320);
+    ctx.stroke();
+  }
+  for (let y = 0; y <= 320; y += 32) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(512, y);
+    ctx.stroke();
+  }
+
+  // Border + top accent stripe
+  ctx.strokeStyle = variant === "api" ? "#0284C7" : "#7C3AED";
+  ctx.lineWidth = 4;
+  ctx.strokeRect(2, 2, 508, 316);
+  ctx.fillStyle = variant === "api" ? "#0284C7" : "#7C3AED";
+  ctx.fillRect(0, 0, 512, 10);
+
+  // Window header bar
+  ctx.fillStyle = "#0B0E17";
+  ctx.font = "600 18px monospace";
+  ctx.fillText(
+    variant === "api" ? "ApiController.java" : "cluster.topology",
+    24,
+    46
+  );
+
+  // Status pill
+  ctx.fillStyle = variant === "api" ? "rgba(2, 132, 199, 0.14)" : "rgba(124, 58, 237, 0.14)";
+  ctx.fillRect(368, 24, 120, 30);
+  ctx.fillStyle = variant === "api" ? "#0284C7" : "#7C3AED";
+  ctx.font = "700 14px monospace";
+  ctx.fillText(variant === "api" ? "200 OK" : "ACTIVE", 398, 44);
+
+  // Divider
+  ctx.strokeStyle = "rgba(15, 23, 42, 0.12)";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(20, 66);
+  ctx.lineTo(492, 66);
+  ctx.stroke();
+
+  if (variant === "api") {
+    const lines: Array<{ color: string; text: string }> = [
+      { color: "#7C3AED", text: "@RestController" },
+      { color: "#0284C7", text: '@RequestMapping("/api/v1")' },
+      { color: "#0B0E17", text: "public class CoreService {" },
+      { color: "#2563EB", text: "  @GetMapping(\"/health\")" },
+      { color: "#475569", text: "  Response<System> status() {" },
+      { color: "#EA580C", text: "    return ok(\"RAKSA.DEV\");" },
+      { color: "#0B0E17", text: "  }" },
+      { color: "#0B0E17", text: "}" },
+    ];
+    ctx.font = "500 18px monospace";
+    lines.forEach((line, idx) => {
+      ctx.fillStyle = line.color;
+      ctx.fillText(line.text, 28, 104 + idx * 27);
+    });
+  } else {
+    // Crisp mini system topology boxes
+    const nodes = [
+      { x: 34, y: 102, w: 120, h: 64, label: "SPRING", sub: "API CORE", color: "#0284C7" },
+      { x: 196, y: 102, w: 120, h: 64, label: "POSTGRES", sub: "RDBMS", color: "#2563EB" },
+      { x: 358, y: 102, w: 120, h: 64, label: "DOCKER", sub: "CLOUD", color: "#7C3AED" },
+    ];
+
+    // Connectors
+    ctx.strokeStyle = "#0284C7";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(154, 134);
+    ctx.lineTo(196, 134);
+    ctx.moveTo(316, 134);
+    ctx.lineTo(358, 134);
+    ctx.stroke();
+
+    nodes.forEach((n) => {
+      ctx.fillStyle = "#F8FAFC";
+      ctx.fillRect(n.x, n.y, n.w, n.h);
+      ctx.strokeStyle = n.color;
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(n.x, n.y, n.w, n.h);
+
+      ctx.fillStyle = "#0B0E17";
+      ctx.font = "700 16px monospace";
+      ctx.fillText(n.label, n.x + 16, n.y + 30);
+      ctx.fillStyle = n.color;
+      ctx.font = "600 13px monospace";
+      ctx.fillText(n.sub, n.x + 16, n.y + 50);
+    });
+
+    // Bottom metrics wave bars
+    const heights = [28, 42, 34, 52, 46, 62, 48, 56, 40, 58, 44, 50];
+    heights.forEach((h, i) => {
+      ctx.fillStyle = i % 3 === 0 ? "#0284C7" : i % 3 === 1 ? "#7C3AED" : "#2563EB";
+      ctx.fillRect(36 + i * 37, 286 - h, 22, h);
+    });
+  }
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 4;
+  texture.needsUpdate = true;
+  return texture;
+}
+
+/**
+ * Draws the expressive glowing visor face (eyes + micro telemetry) onto a dynamic canvas.
+ */
+function drawVisorFace(
+  ctx: CanvasRenderingContext2D,
+  options: { blink: number; happy: boolean; lookX: number; lookY: number; pulse: number }
+) {
+  const w = 512;
+  const h = 256;
+  ctx.clearRect(0, 0, w, h);
+
+  // Deep piano-obsidian glass backdrop
+  const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
+  bgGrad.addColorStop(0, "#050A14");
+  bgGrad.addColorStop(0.5, "#081426");
+  bgGrad.addColorStop(1, "#050A14");
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, w, h);
+
+  // Subtle scanlines
+  ctx.fillStyle = "rgba(56, 189, 248, 0.045)";
+  for (let y = 0; y < h; y += 8) {
+    ctx.fillRect(0, y, w, 2);
+  }
+
+  // Subtle corner HUD brackets inside visor
+  ctx.strokeStyle = "rgba(56, 189, 248, 0.45)";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(32, 48);
+  ctx.lineTo(32, 26);
+  ctx.lineTo(62, 26);
+  ctx.moveTo(w - 32, 48);
+  ctx.lineTo(w - 32, 26);
+  ctx.lineTo(w - 62, 26);
+  ctx.moveTo(32, h - 48);
+  ctx.lineTo(32, h - 26);
+  ctx.lineTo(62, h - 26);
+  ctx.moveTo(w - 32, h - 48);
+  ctx.lineTo(w - 32, h - 26);
+  ctx.lineTo(w - 62, h - 26);
+  ctx.stroke();
+
+  // Micro code tag at bottom center of visor
+  ctx.fillStyle = "rgba(125, 211, 252, 0.55)";
+  ctx.font = "600 15px monospace";
+  ctx.textAlign = "center";
+  ctx.fillText("< RAKSA.DEV // ONLINE >", w / 2, h - 26);
+
+  // Expressive Eyes with smooth cursor tracking & blink
+  const offsetX = options.lookX * 26;
+  const offsetY = options.lookY * 14;
+  const leftX = w * 0.34 + offsetX;
+  const rightX = w * 0.66 + offsetX;
+  const eyeY = h * 0.48 + offsetY;
+
+  ctx.save();
+  ctx.shadowColor = options.happy ? "#A78BFA" : "#38BDF8";
+  ctx.shadowBlur = 24 + options.pulse * 8;
+
+  if (options.happy) {
+    // Cheerful curved ^ ^ eyes when clicked!
+    ctx.strokeStyle = "#7DD3FC";
+    ctx.lineWidth = 14;
+    ctx.lineCap = "round";
+    [leftX, rightX].forEach((cx) => {
+      ctx.beginPath();
+      ctx.arc(cx, eyeY + 12, 34, Math.PI * 1.15, Math.PI * 1.85);
+      ctx.stroke();
+    });
+  } else {
+    // Sleek glowing rounded digital visor eyes
+    const eyeW = 54;
+    const eyeH = Math.max(6, 46 * (1 - options.blink));
+    const r = Math.min(20, eyeH / 2);
+
+    const drawEye = (cx: number) => {
+      const x = cx - eyeW / 2;
+      const y = eyeY - eyeH / 2;
+      const eyeGrad = ctx.createLinearGradient(x, y, x, y + eyeH);
+      eyeGrad.addColorStop(0, "#E0F2FE");
+      eyeGrad.addColorStop(0.45, "#38BDF8");
+      eyeGrad.addColorStop(1, "#0284C7");
+      ctx.fillStyle = eyeGrad;
+
+      ctx.beginPath();
+      ctx.roundRect(x, y, eyeW, eyeH, r);
+      ctx.fill();
+
+      // Tiny specular glint inside eye when open
+      if (eyeH > 18) {
+        ctx.fillStyle = "#FFFFFF";
+        ctx.beginPath();
+        ctx.arc(cx - 10, eyeY - eyeH * 0.2, 6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
+
+    drawEye(leftX);
+    drawEye(rightX);
+  }
+  ctx.restore();
+}
+
+/**
+ * Sculpted Ceramic-White & Obsidian-Glass Cyber-Developer Companion
+ * with smooth LatheGeometry industrial silhouettes, blinking interactive visor,
+ * articulated hovering hands, and an upward-projecting holographic backend core.
  */
 function ProceduralDeveloperModel({
   reducedMotion,
@@ -29,606 +264,621 @@ function ProceduralDeveloperModel({
   reducedMotion: boolean;
 }) {
   const headGroupRef = useRef<THREE.Group | null>(null);
+  const coreCubeRef = useRef<THREE.Mesh | null>(null);
+  const coreRingRef = useRef<THREE.Mesh | null>(null);
   const orbitRing1Ref = useRef<THREE.Mesh | null>(null);
   const orbitRing2Ref = useRef<THREE.Mesh | null>(null);
   const holoLeftRef = useRef<THREE.Group | null>(null);
   const holoRightRef = useRef<THREE.Group | null>(null);
-  const screenGlowRef = useRef<THREE.MeshStandardMaterial | null>(null);
+  const leftHandRef = useRef<THREE.Group | null>(null);
+  const rightHandRef = useRef<THREE.Group | null>(null);
+  const visorMaterialRef = useRef<THREE.MeshStandardMaterial | null>(null);
+
+  const elapsedTimeRef = useRef(0);
+  const happyUntilRef = useRef(0);
+  const blinkStateRef = useRef({ nextBlink: 2.8, blinking: 0 });
+
+  // Smooth aerodynamic torso profile using LatheGeometry
+  const torsoGeometry = useMemo(() => {
+    const pts = [
+      new THREE.Vector2(0.0, -0.58),
+      new THREE.Vector2(0.24, -0.56),
+      new THREE.Vector2(0.35, -0.44),
+      new THREE.Vector2(0.44, -0.18),
+      new THREE.Vector2(0.5, 0.16),
+      new THREE.Vector2(0.48, 0.36),
+      new THREE.Vector2(0.32, 0.48),
+      new THREE.Vector2(0.18, 0.5),
+      new THREE.Vector2(0.0, 0.5),
+    ];
+    return new THREE.LatheGeometry(pts, 48);
+  }, []);
+
+  // Sleek aerodynamic ceramic head dome profile using LatheGeometry
+  const headShellGeometry = useMemo(() => {
+    const pts = [
+      new THREE.Vector2(0.0, -0.34),
+      new THREE.Vector2(0.26, -0.33),
+      new THREE.Vector2(0.42, -0.22),
+      new THREE.Vector2(0.48, 0.0),
+      new THREE.Vector2(0.46, 0.2),
+      new THREE.Vector2(0.34, 0.35),
+      new THREE.Vector2(0.16, 0.41),
+      new THREE.Vector2(0.0, 0.42),
+    ];
+    return new THREE.LatheGeometry(pts, 48);
+  }, []);
+
+  // Dynamic Visor Canvas + Texture
+  const visorResources = useMemo(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 512;
+    canvas.height = 256;
+    const ctx = canvas.getContext("2d");
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    if (ctx) {
+      drawVisorFace(ctx, { blink: 0, happy: false, lookX: 0, lookY: 0, pulse: 0 });
+      texture.needsUpdate = true;
+    }
+    return { canvas, ctx, texture };
+  }, []);
+
+  const codeCardTextures = useMemo(() => {
+    return {
+      api: createCodeCardTexture("api"),
+      arch: createCodeCardTexture("arch"),
+    };
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      torsoGeometry.dispose();
+      headShellGeometry.dispose();
+      visorResources.texture.dispose();
+      codeCardTextures.api.dispose();
+      codeCardTextures.arch.dispose();
+    };
+  }, [torsoGeometry, headShellGeometry, visorResources, codeCardTextures]);
 
   const materials = useMemo(() => {
     return {
-      hoodieDark: new THREE.MeshStandardMaterial({
-        color: "#151822",
-        roughness: 0.72,
-        metalness: 0.18,
+      ceramicWhite: new THREE.MeshPhysicalMaterial({
+        color: "#F8FAFC",
+        roughness: 0.22,
+        metalness: 0.06,
+        clearcoat: 0.85,
+        clearcoatRoughness: 0.14,
       }),
-      hoodiePanel: new THREE.MeshStandardMaterial({
-        color: "#1E2232",
-        roughness: 0.52,
-        metalness: 0.32,
-      }),
-      hoodieInner: new THREE.MeshStandardMaterial({
-        color: "#0E121D",
-        roughness: 0.85,
+      ceramicWarm: new THREE.MeshPhysicalMaterial({
+        color: "#EEF2F7",
+        roughness: 0.32,
         metalness: 0.1,
+        clearcoat: 0.5,
       }),
-      skin: new THREE.MeshStandardMaterial({
-        color: "#D4A383",
-        roughness: 0.54,
-        metalness: 0.05,
+      obsidian: new THREE.MeshPhysicalMaterial({
+        color: "#0F172A",
+        roughness: 0.24,
+        metalness: 0.38,
+        clearcoat: 0.9,
+        clearcoatRoughness: 0.08,
       }),
-      hair: new THREE.MeshStandardMaterial({
-        color: "#11131B",
-        roughness: 0.6,
-        metalness: 0.25,
+      titanium: new THREE.MeshStandardMaterial({
+        color: "#CBD5E1",
+        roughness: 0.22,
+        metalness: 0.88,
       }),
-      metalDark: new THREE.MeshStandardMaterial({
-        color: "#1A1E2B",
-        roughness: 0.25,
-        metalness: 0.85,
+      chromeDark: new THREE.MeshStandardMaterial({
+        color: "#334155",
+        roughness: 0.26,
+        metalness: 0.82,
       }),
-      metalChrome: new THREE.MeshStandardMaterial({
-        color: "#8E99B2",
-        roughness: 0.2,
-        metalness: 0.92,
-      }),
-      visorGlass: new THREE.MeshPhysicalMaterial({
-        color: "#0B1628",
-        emissive: "#164A6A",
-        emissiveIntensity: 0.65,
-        roughness: 0.08,
-        metalness: 0.2,
-        transmission: 0.35,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.06,
-      }),
-      emissiveCyan: new THREE.MeshStandardMaterial({
-        color: "#58E6FF",
-        emissive: "#58E6FF",
-        emissiveIntensity: 2.1,
-        roughness: 0.2,
-        metalness: 0.1,
-      }),
-      emissiveBlue: new THREE.MeshStandardMaterial({
-        color: "#527BFF",
-        emissive: "#527BFF",
+      glowCyan: new THREE.MeshStandardMaterial({
+        color: "#38BDF8",
+        emissive: "#0EA5E9",
         emissiveIntensity: 1.8,
-        roughness: 0.2,
-        metalness: 0.1,
+        roughness: 0.15,
       }),
-      emissivePurple: new THREE.MeshStandardMaterial({
-        color: "#9B70FF",
-        emissive: "#9B70FF",
-        emissiveIntensity: 2.0,
-        roughness: 0.2,
-        metalness: 0.1,
+      glowViolet: new THREE.MeshStandardMaterial({
+        color: "#A78BFA",
+        emissive: "#7C3AED",
+        emissiveIntensity: 1.7,
+        roughness: 0.15,
       }),
-      emissiveOrange: new THREE.MeshStandardMaterial({
-        color: "#FF806B",
-        emissive: "#FF806B",
-        emissiveIntensity: 2.1,
-        roughness: 0.2,
-        metalness: 0.1,
+      glowCoral: new THREE.MeshStandardMaterial({
+        color: "#FB923C",
+        emissive: "#EA580C",
+        emissiveIntensity: 1.65,
+        roughness: 0.15,
       }),
-      holoGlass: new THREE.MeshPhysicalMaterial({
-        color: "#0E1525",
-        emissive: "#1B3A5C",
-        emissiveIntensity: 0.35,
-        roughness: 0.12,
-        metalness: 0.1,
+      holoCrystal: new THREE.MeshPhysicalMaterial({
+        color: "#38BDF8",
+        emissive: "#0284C7",
+        emissiveIntensity: 0.6,
+        roughness: 0.06,
+        metalness: 0.15,
+        transmission: 0.45,
         transparent: true,
-        opacity: 0.68,
+        opacity: 0.88,
+        clearcoat: 1,
+      }),
+      beamGlass: new THREE.MeshBasicMaterial({
+        color: "#38BDF8",
+        transparent: true,
+        opacity: 0.14,
+        side: THREE.DoubleSide,
+        depthWrite: false,
       }),
     };
   }, []);
 
   useFrame((state, delta) => {
-    if (reducedMotion) return;
-
     const t = state.clock.elapsedTime;
+    elapsedTimeRef.current = t;
     const clampedDelta = Math.min(delta, 0.05);
+    const isHappy = t < happyUntilRef.current;
 
-    if (headGroupRef.current) {
-      const targetHeadY = state.pointer.x * 0.28 + Math.sin(t * 0.7) * 0.05;
-      const targetHeadX = -state.pointer.y * 0.15 + Math.cos(t * 0.55) * 0.03;
-      headGroupRef.current.rotation.y = THREE.MathUtils.lerp(
-        headGroupRef.current.rotation.y,
-        targetHeadY,
-        clampedDelta * 4.2
-      );
-      headGroupRef.current.rotation.x = THREE.MathUtils.lerp(
-        headGroupRef.current.rotation.x,
-        targetHeadX,
-        clampedDelta * 4.2
-      );
-    }
+    if (!reducedMotion) {
+      // Smooth head tracking toward cursor
+      if (headGroupRef.current) {
+        const targetHeadY = state.pointer.x * 0.34 + Math.sin(t * 0.65) * 0.04;
+        const targetHeadX = -state.pointer.y * 0.16 + Math.cos(t * 0.5) * 0.025;
+        headGroupRef.current.rotation.y = THREE.MathUtils.lerp(
+          headGroupRef.current.rotation.y,
+          targetHeadY,
+          clampedDelta * 4.5
+        );
+        headGroupRef.current.rotation.x = THREE.MathUtils.lerp(
+          headGroupRef.current.rotation.x,
+          targetHeadX,
+          clampedDelta * 4.5
+        );
+      }
 
-    if (orbitRing1Ref.current) {
-      orbitRing1Ref.current.rotation.z = t * 0.22;
-    }
-    if (orbitRing2Ref.current) {
-      orbitRing2Ref.current.rotation.z = -t * 0.16;
-    }
+      // Natural blinking timer
+      const b = blinkStateRef.current;
+      if (t > b.nextBlink) {
+        b.blinking = 1;
+        b.nextBlink = t + 3.2 + (Math.sin(t * 7.3) + 1) * 1.4;
+      }
+      if (b.blinking > 0) {
+        b.blinking = Math.max(0, b.blinking - clampedDelta * 7.5);
+      }
+      const blinkAmount = b.blinking > 0.5 ? (1 - b.blinking) * 2 : b.blinking * 2;
 
-    if (holoLeftRef.current) {
-      holoLeftRef.current.position.y = 0.52 + Math.sin(t * 1.35) * 0.06;
-    }
-    if (holoRightRef.current) {
-      holoRightRef.current.position.y = 0.32 + Math.cos(t * 1.15) * 0.065;
-    }
-    if (screenGlowRef.current) {
-      screenGlowRef.current.emissiveIntensity = 1.2 + Math.sin(t * 2.4) * 0.15;
+      const visorMap = visorMaterialRef.current?.map;
+      if (visorResources.ctx && visorMap) {
+        drawVisorFace(visorResources.ctx, {
+          blink: blinkAmount,
+          happy: isHappy,
+          lookX: THREE.MathUtils.clamp(state.pointer.x, -1, 1),
+          lookY: THREE.MathUtils.clamp(-state.pointer.y, -1, 1),
+          pulse: Math.sin(t * 3) * 0.5 + 0.5,
+        });
+        visorMap.needsUpdate = true;
+      }
+
+      // Holographic core crystal spin (faster on happy click!)
+      if (coreCubeRef.current) {
+        const spinSpeed = isHappy ? 2.6 : 0.75;
+        coreCubeRef.current.rotation.y += clampedDelta * spinSpeed;
+        coreCubeRef.current.rotation.x += clampedDelta * (spinSpeed * 0.6);
+        coreCubeRef.current.position.y = 0.24 + Math.sin(t * 2.2) * 0.035;
+      }
+      if (coreRingRef.current) {
+        coreRingRef.current.rotation.z = -t * 1.1;
+      }
+
+      // Gentle delicate orbital rings
+      if (orbitRing1Ref.current) {
+        orbitRing1Ref.current.rotation.z = t * 0.24;
+      }
+      if (orbitRing2Ref.current) {
+        orbitRing2Ref.current.rotation.z = -t * 0.18;
+      }
+
+      // Floating hands gently typing / conducting holographic console
+      if (leftHandRef.current) {
+        leftHandRef.current.position.y = -0.34 + Math.sin(t * 2.1) * 0.025;
+      }
+      if (rightHandRef.current) {
+        rightHandRef.current.position.y = -0.34 + Math.cos(t * 2.1) * 0.025;
+      }
+
+      // Floating code cards gentle drift
+      if (holoLeftRef.current) {
+        holoLeftRef.current.position.y = 0.34 + Math.sin(t * 1.35) * 0.045;
+      }
+      if (holoRightRef.current) {
+        holoRightRef.current.position.y = 0.18 + Math.cos(t * 1.2) * 0.045;
+      }
     }
   });
 
   return (
-    <group position={[0, -0.25, 0]}>
-      {/* === ORBITAL HOLOGRAPHIC RINGS BEHIND CHARACTER === */}
-      <group position={[0, 0.25, -0.45]}>
+    <group
+      position={[0, -0.18, 0]}
+      onClick={(e) => {
+        e.stopPropagation();
+        happyUntilRef.current = elapsedTimeRef.current + 1.5;
+      }}
+      onPointerOver={() => {
+        document.body.style.cursor = "pointer";
+      }}
+      onPointerOut={() => {
+        document.body.style.cursor = "auto";
+      }}
+    >
+      {/* === DELICATE COMPACT GYROSCOPIC ORBITAL RINGS (NEVER CLIPPING HUD) === */}
+      <group position={[0, 0.22, -0.35]}>
         <mesh
           ref={orbitRing1Ref}
-          rotation={[Math.PI * 0.36, 0.22, 0]}
-          material={materials.emissiveCyan}
+          rotation={[Math.PI * 0.38, 0.26, 0]}
+          material={materials.glowCyan}
         >
-          <torusGeometry args={[1.48, 0.006, 12, 96]} />
+          <torusGeometry args={[1.14, 0.0055, 12, 96]} />
         </mesh>
         <mesh
           ref={orbitRing2Ref}
-          rotation={[Math.PI * 0.58, -0.35, 0]}
-          material={materials.emissivePurple}
+          rotation={[Math.PI * 0.56, -0.3, 0]}
+          material={materials.glowViolet}
         >
-          <torusGeometry args={[1.68, 0.005, 12, 96]} />
+          <torusGeometry args={[1.28, 0.0045, 12, 96]} />
         </mesh>
       </group>
 
-      {/* === PEDESTAL HALO RING === */}
-      <group position={[0, -1.06, 0]}>
-        <mesh rotation={[Math.PI / 2, 0, 0]} material={materials.emissiveCyan}>
-          <torusGeometry args={[0.92, 0.008, 12, 72]} />
+      {/* === SLEEK LEVITATION PEDESTAL RINGS === */}
+      <group position={[0, -0.92, 0]}>
+        <mesh rotation={[Math.PI / 2, 0, 0]} material={materials.glowCyan}>
+          <torusGeometry args={[0.72, 0.008, 12, 72]} />
         </mesh>
-        <mesh rotation={[Math.PI / 2, 0, 0]} material={materials.emissiveBlue}>
-          <torusGeometry args={[1.18, 0.004, 12, 72]} />
+        <mesh rotation={[Math.PI / 2, 0, 0]} material={materials.titanium}>
+          <torusGeometry args={[0.92, 0.006, 12, 72]} />
         </mesh>
       </group>
 
-      {/* === DEVELOPER TORSO & TECHWEAR HOODIE === */}
+      {/* === AERODYNAMIC CERAMIC-WHITE TORSO & COLLAR === */}
       <group position={[0, -0.22, 0]}>
-        {/* Main sculpted torso */}
+        {/* Sculpted smooth ceramic torso */}
         <mesh
-          position={[0, 0, 0]}
-          scale={[1.08, 1.0, 0.72]}
-          material={materials.hoodieDark}
+          geometry={torsoGeometry}
+          scale={[1.05, 1.0, 0.78]}
+          material={materials.ceramicWhite}
           castShadow
           receiveShadow
-        >
-          <cylinderGeometry args={[0.48, 0.42, 1.16, 24]} />
-        </mesh>
+        />
 
-        {/* Sculpted chest tech-plate overlay */}
+        {/* Sleek obsidian-glass chest core recess */}
+        <RoundedBox
+          args={[0.42, 0.26, 0.14]}
+          radius={0.05}
+          smoothness={4}
+          position={[0, 0.16, 0.32]}
+          material={materials.obsidian}
+        />
+        {/* Glowing chest geometric core emblem */}
         <mesh
-          position={[0, 0.16, 0.23]}
-          scale={[1, 1, 0.55]}
-          material={materials.hoodiePanel}
+          position={[0, 0.16, 0.395]}
+          rotation={[0, 0, Math.PI / 4]}
+          material={materials.glowCyan}
         >
-          <boxGeometry args={[0.7, 0.58, 0.28]} />
+          <torusGeometry args={[0.06, 0.008, 8, 4]} />
+        </mesh>
+        <mesh position={[0, 0.16, 0.395]} material={materials.glowViolet}>
+          <boxGeometry args={[0.036, 0.036, 0.01]} />
         </mesh>
 
-        {/* Center zipper seam with glowing cyan core */}
-        <mesh position={[0, 0.02, 0.34]} material={materials.emissiveCyan}>
-          <boxGeometry args={[0.014, 1.06, 0.02]} />
+        {/* Subtle telemetry dots beside chest emblem */}
+        <mesh position={[-0.14, 0.16, 0.395]} material={materials.glowCoral}>
+          <sphereGeometry args={[0.014, 12, 12]} />
+        </mesh>
+        <mesh position={[0.14, 0.16, 0.395]} material={materials.glowCyan}>
+          <sphereGeometry args={[0.014, 12, 12]} />
         </mesh>
 
-        {/* Chest accent badge (orange & cyan telemetry bars) */}
-        <mesh position={[-0.22, 0.3, 0.32]} material={materials.emissiveOrange}>
-          <boxGeometry args={[0.12, 0.022, 0.02]} />
-        </mesh>
-        <mesh position={[-0.24, 0.25, 0.32]} material={materials.emissiveCyan}>
-          <boxGeometry args={[0.08, 0.012, 0.02]} />
-        </mesh>
-
-        {/* Shoulder caps / structured hoodie yoke */}
+        {/* Sculpted obsidian tech collar around neck */}
         <mesh
-          position={[-0.56, 0.38, 0]}
-          scale={[1.05, 0.9, 0.85]}
-          material={materials.hoodiePanel}
-          castShadow
+          position={[0, 0.48, -0.02]}
+          rotation={[Math.PI / 2 - 0.12, 0, 0]}
+          material={materials.obsidian}
         >
-          <sphereGeometry args={[0.25, 20, 20]} />
-        </mesh>
-        <mesh
-          position={[0.56, 0.38, 0]}
-          scale={[1.05, 0.9, 0.85]}
-          material={materials.hoodiePanel}
-          castShadow
-        >
-          <sphereGeometry args={[0.25, 20, 20]} />
-        </mesh>
-
-        {/* Glowing shoulder piping trims */}
-        <mesh
-          position={[-0.54, 0.47, 0.06]}
-          rotation={[0, 0, 0.38]}
-          material={materials.emissiveCyan}
-        >
-          <boxGeometry args={[0.26, 0.016, 0.02]} />
+          <torusGeometry args={[0.26, 0.065, 16, 40]} />
         </mesh>
         <mesh
-          position={[0.54, 0.47, 0.06]}
-          rotation={[0, 0, -0.38]}
-          material={materials.emissivePurple}
+          position={[0, 0.49, 0.02]}
+          rotation={[Math.PI / 2 - 0.12, 0, 0]}
+          material={materials.glowCyan}
         >
-          <boxGeometry args={[0.26, 0.016, 0.02]} />
+          <torusGeometry args={[0.28, 0.006, 10, 40]} />
         </mesh>
 
-        {/* Hoodie cowl / high tech collar */}
+        {/* Rear ceramic techwear hood cowl (strictly behind neck, never blocking face) */}
         <mesh
-          position={[0, 0.62, -0.02]}
-          rotation={[Math.PI / 2 - 0.15, 0, 0]}
-          material={materials.hoodiePanel}
+          position={[0, 0.56, -0.22]}
+          rotation={[-0.35, 0, 0]}
+          scale={[1.05, 0.8, 0.65]}
+          material={materials.ceramicWarm}
         >
-          <torusGeometry args={[0.32, 0.11, 16, 32]} />
+          <torusGeometry args={[0.32, 0.1, 16, 36, Math.PI]} />
         </mesh>
 
-        {/* Hoodie drawstrings + chrome aglets */}
-        <mesh position={[-0.1, 0.34, 0.35]} material={materials.metalDark}>
-          <cylinderGeometry args={[0.008, 0.008, 0.34, 8]} />
+        {/* Lower hover thruster base */}
+        <mesh
+          position={[0, -0.58, 0]}
+          material={materials.obsidian}
+        >
+          <cylinderGeometry args={[0.25, 0.18, 0.12, 32]} />
         </mesh>
-        <mesh position={[-0.1, 0.16, 0.35]} material={materials.emissiveCyan}>
-          <cylinderGeometry args={[0.012, 0.01, 0.045, 8]} />
-        </mesh>
-        <mesh position={[0.1, 0.34, 0.35]} material={materials.metalDark}>
-          <cylinderGeometry args={[0.008, 0.008, 0.34, 8]} />
-        </mesh>
-        <mesh position={[0.1, 0.16, 0.35]} material={materials.emissivePurple}>
-          <cylinderGeometry args={[0.012, 0.01, 0.045, 8]} />
-        </mesh>
-
-        {/* Lower hoodie hem & waist taper */}
         <mesh
           position={[0, -0.64, 0]}
-          scale={[1.04, 1, 0.7]}
-          material={materials.hoodiePanel}
+          rotation={[Math.PI / 2, 0, 0]}
+          material={materials.glowCyan}
         >
-          <cylinderGeometry args={[0.43, 0.34, 0.18, 24]} />
-        </mesh>
-        <mesh
-          position={[0, -0.58, 0.29]}
-          material={materials.emissiveBlue}
-        >
-          <boxGeometry args={[0.62, 0.012, 0.018]} />
+          <torusGeometry args={[0.17, 0.012, 10, 32]} />
         </mesh>
       </group>
 
-      {/* === HEAD, HOOD, VISOR & STUDIO HEADSET === */}
-      <group ref={headGroupRef} position={[0, 0.72, 0.02]}>
-        {/* Neck */}
-        <mesh position={[0, -0.26, 0]} material={materials.skin}>
-          <cylinderGeometry args={[0.11, 0.13, 0.24, 16]} />
+      {/* === SLEEK SCULPTED HEAD WITH EXPRESSIVE INTERACTIVE GLASS VISOR === */}
+      <group ref={headGroupRef} position={[0, 0.68, 0.02]}>
+        {/* Brushed titanium neck joint */}
+        <mesh position={[0, -0.34, 0]} material={materials.titanium}>
+          <cylinderGeometry args={[0.09, 0.11, 0.2, 24]} />
         </mesh>
 
-        {/* Sculpted head */}
+        {/* Smooth ceramic pearl-white head shell */}
         <mesh
-          position={[0, 0.04, 0]}
-          scale={[0.92, 1.06, 0.95]}
-          material={materials.skin}
+          geometry={headShellGeometry}
+          scale={[1.12, 0.96, 1.02]}
+          material={materials.ceramicWhite}
           castShadow
-        >
-          <sphereGeometry args={[0.29, 28, 28]} />
-        </mesh>
+        />
 
-        {/* Subtle stylized jawline */}
-        <mesh
-          position={[0, -0.1, 0.04]}
-          scale={[0.84, 0.75, 0.85]}
-          material={materials.skin}
-        >
-          <sphereGeometry args={[0.22, 20, 20]} />
-        </mesh>
+        {/* Sleek dark anodized visor bezel framing the face */}
+        <RoundedBox
+          args={[0.84, 0.44, 0.26]}
+          radius={0.14}
+          smoothness={6}
+          position={[0, -0.01, 0.34]}
+          material={materials.obsidian}
+        />
 
-        {/* Stylized modern swept hair beneath hood */}
-        <mesh
-          position={[0, 0.17, 0.02]}
-          scale={[1.02, 0.78, 1.02]}
-          material={materials.hair}
-        >
-          <sphereGeometry args={[0.285, 22, 22]} />
-        </mesh>
-        <mesh
-          position={[-0.08, 0.21, 0.19]}
-          rotation={[0.28, -0.25, 0.22]}
-          material={materials.hair}
-        >
-          <boxGeometry args={[0.22, 0.09, 0.16]} />
-        </mesh>
-        <mesh
-          position={[0.1, 0.22, 0.17]}
-          rotation={[0.3, 0.3, -0.18]}
-          material={materials.hair}
-        >
-          <boxGeometry args={[0.18, 0.08, 0.14]} />
-        </mesh>
-
-        {/* Sweeping futuristic hoodie cowl arching behind & over head */}
-        <mesh
-          position={[0, 0.08, -0.08]}
-          scale={[1.14, 1.18, 1.08]}
-          material={materials.hoodieDark}
-          castShadow
-        >
-          <sphereGeometry
-            args={[0.37, 28, 24, 0, Math.PI * 2, 0, Math.PI * 0.68]}
+        {/* Expressive Interactive Glowing Face Screen inside bezel */}
+        <mesh position={[0, -0.01, 0.476]}>
+          <planeGeometry args={[0.7, 0.34]} />
+          <meshStandardMaterial
+            ref={visorMaterialRef}
+            map={visorResources.texture}
+            emissiveMap={visorResources.texture}
+            emissive="#FFFFFF"
+            emissiveIntensity={1.1}
+            roughness={0.08}
+            metalness={0.1}
           />
         </mesh>
-        {/* Hood inner cyan rim trace */}
-        <mesh
-          position={[0, 0.06, 0.04]}
-          rotation={[0, 0, 0]}
-          material={materials.emissiveCyan}
-        >
-          <torusGeometry args={[0.37, 0.008, 10, 48, Math.PI * 1.15]} />
+
+        {/* Thin luminous cyan brow accent above visor */}
+        <mesh position={[0, 0.22, 0.41]} material={materials.glowCyan}>
+          <boxGeometry args={[0.38, 0.012, 0.012]} />
         </mesh>
 
-        {/* Futuristic AR Developer Visor Glasses */}
-        <group position={[0, 0.04, 0.24]}>
-          {/* Curved glass visor shield */}
-          <mesh scale={[1.06, 0.36, 0.45]} material={materials.visorGlass}>
-            <cylinderGeometry
-              args={[0.25, 0.25, 0.32, 24, 1, false, -Math.PI * 0.36, Math.PI * 0.72]}
-            />
+        {/* Precision Studio Over-Ear Headphones */}
+        <group position={[0, 0.02, 0]}>
+          {/* Matte obsidian headband arch seamlessly hugging crown */}
+          <mesh position={[0, 0.04, 0]} material={materials.obsidian}>
+            <torusGeometry args={[0.52, 0.036, 14, 48, Math.PI]} />
           </mesh>
-          {/* Top & bottom thin luminous HUD frame lines */}
-          <mesh position={[0, 0.062, 0.03]} material={materials.emissiveCyan}>
-            <boxGeometry args={[0.42, 0.012, 0.02]} />
+          {/* Titanium crown trim */}
+          <mesh position={[0, 0.06, 0]} material={materials.titanium}>
+            <torusGeometry args={[0.54, 0.012, 10, 48, Math.PI * 0.72]} />
           </mesh>
-          <mesh position={[0, -0.056, 0.03]} material={materials.emissiveBlue}>
-            <boxGeometry args={[0.36, 0.008, 0.018]} />
-          </mesh>
-          {/* Subtle glowing eye-line telemetry dots inside visor */}
-          <mesh position={[-0.09, 0.004, 0.04]} material={materials.emissiveCyan}>
-            <boxGeometry args={[0.075, 0.016, 0.01]} />
-          </mesh>
-          <mesh position={[0.09, 0.004, 0.04]} material={materials.emissiveCyan}>
-            <boxGeometry args={[0.075, 0.016, 0.01]} />
-          </mesh>
-        </group>
 
-        {/* Pro Studio Headset */}
-        <group position={[0, 0.04, 0]}>
-          {/* Headband arch */}
-          <mesh position={[0, 0.06, 0]} material={materials.metalDark}>
-            <torusGeometry args={[0.33, 0.028, 12, 36, Math.PI]} />
-          </mesh>
           {/* Left earcup */}
-          <group position={[-0.31, -0.02, 0]}>
+          <group position={[-0.53, -0.02, 0]}>
             <mesh
               rotation={[0, 0, Math.PI / 2]}
-              material={materials.metalDark}
+              material={materials.obsidian}
             >
-              <cylinderGeometry args={[0.105, 0.105, 0.085, 20]} />
+              <cylinderGeometry args={[0.15, 0.15, 0.08, 28]} />
             </mesh>
             <mesh
               position={[-0.045, 0, 0]}
-              rotation={[0, Math.PI / 2, 0]}
-              material={materials.emissiveCyan}
+              rotation={[0, 0, Math.PI / 2]}
+              material={materials.ceramicWhite}
             >
-              <torusGeometry args={[0.072, 0.01, 10, 28]} />
+              <cylinderGeometry args={[0.12, 0.135, 0.06, 28]} />
+            </mesh>
+            <mesh
+              position={[-0.078, 0, 0]}
+              rotation={[0, Math.PI / 2, 0]}
+              material={materials.glowCyan}
+            >
+              <torusGeometry args={[0.085, 0.011, 10, 32]} />
             </mesh>
           </group>
+
           {/* Right earcup */}
-          <group position={[0.31, -0.02, 0]}>
+          <group position={[0.53, -0.02, 0]}>
             <mesh
               rotation={[0, 0, Math.PI / 2]}
-              material={materials.metalDark}
+              material={materials.obsidian}
             >
-              <cylinderGeometry args={[0.105, 0.105, 0.085, 20]} />
+              <cylinderGeometry args={[0.15, 0.15, 0.08, 28]} />
             </mesh>
             <mesh
               position={[0.045, 0, 0]}
-              rotation={[0, Math.PI / 2, 0]}
-              material={materials.emissivePurple}
+              rotation={[0, 0, Math.PI / 2]}
+              material={materials.ceramicWhite}
             >
-              <torusGeometry args={[0.072, 0.01, 10, 28]} />
+              <cylinderGeometry args={[0.12, 0.135, 0.06, 28]} />
             </mesh>
-          </group>
-          {/* Sleek microphone boom + orange active LED */}
-          <mesh
-            position={[-0.25, -0.14, 0.14]}
-            rotation={[0.5, 0.55, 0.35]}
-            material={materials.metalChrome}
-          >
-            <cylinderGeometry args={[0.007, 0.007, 0.24, 8]} />
-          </mesh>
-          <mesh
-            position={[-0.14, -0.18, 0.25]}
-            material={materials.emissiveOrange}
-          >
-            <sphereGeometry args={[0.016, 12, 12]} />
-          </mesh>
-        </group>
-      </group>
-
-      {/* === ARTICULATED ARMS WORKING ON FUTURISTIC LAPTOP === */}
-      {/* Left arm */}
-      <group position={[-0.58, 0.14, 0.02]}>
-        {/* Upper arm */}
-        <mesh
-          position={[-0.08, -0.22, 0.08]}
-          rotation={[0.32, 0, 0.22]}
-          material={materials.hoodieDark}
-          castShadow
-        >
-          <capsuleGeometry args={[0.13, 0.34, 10, 16]} />
-        </mesh>
-        {/* Forearm angled to laptop */}
-        <mesh
-          position={[0.1, -0.44, 0.38]}
-          rotation={[1.18, 0.18, -0.42]}
-          material={materials.hoodiePanel}
-          castShadow
-        >
-          <capsuleGeometry args={[0.105, 0.34, 10, 16]} />
-        </mesh>
-        {/* Glowing wrist cuff */}
-        <mesh
-          position={[0.25, -0.49, 0.57]}
-          rotation={[1.15, 0.15, -0.45]}
-          material={materials.emissiveCyan}
-        >
-          <torusGeometry args={[0.095, 0.008, 8, 20]} />
-        </mesh>
-        {/* Hand resting near keyboard */}
-        <mesh position={[0.31, -0.5, 0.64]} material={materials.skin}>
-          <sphereGeometry args={[0.072, 14, 14]} />
-        </mesh>
-      </group>
-
-      {/* Right arm */}
-      <group position={[0.58, 0.14, 0.02]}>
-        <mesh
-          position={[0.08, -0.22, 0.08]}
-          rotation={[0.32, 0, -0.22]}
-          material={materials.hoodieDark}
-          castShadow
-        >
-          <capsuleGeometry args={[0.13, 0.34, 10, 16]} />
-        </mesh>
-        <mesh
-          position={[-0.1, -0.44, 0.38]}
-          rotation={[1.18, -0.18, 0.42]}
-          material={materials.hoodiePanel}
-          castShadow
-        >
-          <capsuleGeometry args={[0.105, 0.34, 10, 16]} />
-        </mesh>
-        <mesh
-          position={[-0.25, -0.49, 0.57]}
-          rotation={[1.15, -0.15, 0.45]}
-          material={materials.emissivePurple}
-        >
-          <torusGeometry args={[0.095, 0.008, 8, 20]} />
-        </mesh>
-        <mesh position={[-0.31, -0.5, 0.64]} material={materials.skin}>
-          <sphereGeometry args={[0.072, 14, 14]} />
-        </mesh>
-      </group>
-
-      {/* === FUTURISTIC DEVELOPER LAPTOP === */}
-      <group position={[0, -0.42, 0.78]} rotation={[0.16, 0, 0]}>
-        {/* Laptop base deck */}
-        <mesh material={materials.metalDark} castShadow receiveShadow>
-          <boxGeometry args={[0.88, 0.032, 0.56]} />
-        </mesh>
-        {/* Cyan chamfer strip along front edge */}
-        <mesh position={[0, 0, 0.282]} material={materials.emissiveCyan}>
-          <boxGeometry args={[0.86, 0.008, 0.008]} />
-        </mesh>
-        {/* Backlit keyboard surface */}
-        <mesh position={[0, 0.018, -0.02]} material={materials.emissiveBlue}>
-          <boxGeometry args={[0.72, 0.006, 0.3]} />
-        </mesh>
-
-        {/* Laptop hinged display lid */}
-        <group position={[0, 0.27, -0.28]} rotation={[-0.26, 0, 0]}>
-          {/* Outer anodized shell */}
-          <mesh material={materials.metalDark} castShadow>
-            <boxGeometry args={[0.88, 0.54, 0.024]} />
-          </mesh>
-          {/* Glowing screen facing developer */}
-          <mesh position={[0, 0, 0.014]}>
-            <planeGeometry args={[0.81, 0.47]} />
-            <meshStandardMaterial
-              ref={screenGlowRef}
-              color="#0B192C"
-              emissive="#3A9BFF"
-              emissiveIntensity={1.25}
-              roughness={0.15}
-            />
-          </mesh>
-          {/* Glowing emblem on back of laptop lid (visible to viewer!) */}
-          <group position={[0, 0, -0.015]}>
-            {/* Outer diamond frame */}
             <mesh
-              rotation={[0, 0, Math.PI / 4]}
-              material={materials.emissiveCyan}
+              position={[0.078, 0, 0]}
+              rotation={[0, Math.PI / 2, 0]}
+              material={materials.glowViolet}
             >
-              <torusGeometry args={[0.095, 0.008, 8, 4]} />
-            </mesh>
-            {/* Inner core pulse */}
-            <mesh material={materials.emissivePurple}>
-              <boxGeometry args={[0.045, 0.045, 0.006]} />
-            </mesh>
-            {/* Thin side tech lines on lid */}
-            <mesh position={[-0.24, 0, 0]} material={materials.emissiveBlue}>
-              <boxGeometry args={[0.16, 0.008, 0.005]} />
-            </mesh>
-            <mesh position={[0.24, 0, 0]} material={materials.emissiveBlue}>
-              <boxGeometry args={[0.16, 0.008, 0.005]} />
+              <torusGeometry args={[0.085, 0.011, 10, 32]} />
             </mesh>
           </group>
-        </group>
 
-        {/* Real subtle bounce light cast upward from laptop screen */}
+          {/* Sleek curved mic boom + active coral LED */}
+          <mesh
+            position={[-0.44, -0.17, 0.2]}
+            rotation={[0.55, 0.65, 0.4]}
+            material={materials.chromeDark}
+          >
+            <cylinderGeometry args={[0.008, 0.008, 0.28, 10]} />
+          </mesh>
+          <mesh
+            position={[-0.31, -0.22, 0.34]}
+            material={materials.glowCoral}
+          >
+            <sphereGeometry args={[0.018, 14, 14]} />
+          </mesh>
+        </group>
+      </group>
+
+      {/* === CLEAN FLOATING ARTICULATED ARMS & HANDS (DESIGNER TOY PRECISION) === */}
+      {/* Left shoulder & hovering hand */}
+      <group position={[-0.64, -0.06, 0.08]}>
+        <mesh material={materials.ceramicWhite} castShadow>
+          <capsuleGeometry args={[0.105, 0.22, 12, 20]} />
+        </mesh>
+        <mesh position={[0, -0.18, 0.04]} material={materials.glowCyan}>
+          <torusGeometry args={[0.075, 0.008, 10, 24]} />
+        </mesh>
+      </group>
+      <group ref={leftHandRef} position={[-0.46, -0.34, 0.62]}>
+        <RoundedBox
+          args={[0.14, 0.09, 0.18]}
+          radius={0.04}
+          smoothness={4}
+          rotation={[0.15, 0.25, 0]}
+          material={materials.ceramicWhite}
+          castShadow
+        />
+        <mesh position={[0, -0.02, 0.08]} material={materials.glowCyan}>
+          <boxGeometry args={[0.08, 0.012, 0.012]} />
+        </mesh>
+      </group>
+
+      {/* Right shoulder & hovering hand */}
+      <group position={[0.64, -0.06, 0.08]}>
+        <mesh material={materials.ceramicWhite} castShadow>
+          <capsuleGeometry args={[0.105, 0.22, 12, 20]} />
+        </mesh>
+        <mesh position={[0, -0.18, 0.04]} material={materials.glowViolet}>
+          <torusGeometry args={[0.075, 0.008, 10, 24]} />
+        </mesh>
+      </group>
+      <group ref={rightHandRef} position={[0.46, -0.34, 0.62]}>
+        <RoundedBox
+          args={[0.14, 0.09, 0.18]}
+          radius={0.04}
+          smoothness={4}
+          rotation={[0.15, -0.25, 0]}
+          material={materials.ceramicWhite}
+          castShadow
+        />
+        <mesh position={[0, -0.02, 0.08]} material={materials.glowViolet}>
+          <boxGeometry args={[0.08, 0.012, 0.012]} />
+        </mesh>
+      </group>
+
+      {/* === FLOATING ANODIZED HOLO-DECK + SPINNING 3D ARCHITECTURE CRYSTAL === */}
+      <group position={[0, -0.48, 0.72]} rotation={[0.2, 0, 0]}>
+        {/* Ultra-thin brushed titanium holo-deck slab */}
+        <RoundedBox
+          args={[0.92, 0.04, 0.5]}
+          radius={0.018}
+          smoothness={4}
+          material={materials.titanium}
+          castShadow
+          receiveShadow
+        />
+        {/* Recessed obsidian glass touch surface */}
+        <RoundedBox
+          args={[0.78, 0.012, 0.36]}
+          radius={0.005}
+          position={[0, 0.02, 0]}
+          material={materials.obsidian}
+        />
+        {/* Glowing perimeter track on holo-deck */}
+        <mesh position={[0, 0.024, 0.23]} material={materials.glowCyan}>
+          <boxGeometry args={[0.72, 0.008, 0.008]} />
+        </mesh>
+
+        {/* Upward holographic projection cone */}
+        <mesh position={[0, 0.18, 0]} material={materials.beamGlass}>
+          <cylinderGeometry args={[0.3, 0.11, 0.32, 24, 1, true]} />
+        </mesh>
+
+        {/* Spinning translucent holographic backend crystal core */}
+        <mesh
+          ref={coreCubeRef}
+          position={[0, 0.24, 0]}
+          material={materials.holoCrystal}
+        >
+          <octahedronGeometry args={[0.135, 0]} />
+        </mesh>
+        {/* Crisp wireframe halo around spinning crystal */}
+        <mesh
+          ref={coreRingRef}
+          position={[0, 0.24, 0]}
+          rotation={[Math.PI * 0.42, 0.2, 0]}
+          material={materials.glowViolet}
+        >
+          <torusGeometry args={[0.21, 0.006, 10, 48]} />
+        </mesh>
+
+        {/* Soft real upward cyan bounce light from holo-deck */}
         <pointLight
-          position={[0, 0.32, -0.05]}
-          color="#58E6FF"
+          position={[0, 0.26, 0.04]}
+          color="#38BDF8"
           intensity={1.6}
-          distance={2.6}
+          distance={2.2}
           decay={2}
         />
       </group>
 
-      {/* === FLOATING HOLOGRAPHIC CODE SHARD (LEFT) === */}
+      {/* === REAL HIGH-DPI FLOATING CODE CARD (LEFT) === */}
       <group
         ref={holoLeftRef}
-        position={[-1.12, 0.52, 0.12]}
-        rotation={[0.05, 0.42, -0.04]}
+        position={[-1.02, 0.34, 0.18]}
+        rotation={[0.04, 0.36, -0.02]}
       >
-        <mesh material={materials.holoGlass}>
-          <boxGeometry args={[0.56, 0.34, 0.012]} />
-        </mesh>
-        {/* Top glowing cyan bar */}
-        <mesh position={[0, 0.17, 0.008]} material={materials.emissiveCyan}>
-          <boxGeometry args={[0.56, 0.01, 0.006]} />
-        </mesh>
-        {/* Procedural code lines */}
-        <mesh position={[-0.08, 0.08, 0.01]} material={materials.emissiveCyan}>
-          <boxGeometry args={[0.28, 0.018, 0.005]} />
-        </mesh>
-        <mesh position={[-0.02, 0.02, 0.01]} material={materials.emissivePurple}>
-          <boxGeometry args={[0.38, 0.014, 0.005]} />
-        </mesh>
-        <mesh position={[-0.1, -0.04, 0.01]} material={materials.emissiveBlue}>
-          <boxGeometry args={[0.22, 0.014, 0.005]} />
-        </mesh>
-        <mesh position={[-0.04, -0.1, 0.01]} material={materials.emissiveOrange}>
-          <boxGeometry args={[0.32, 0.014, 0.005]} />
+        <RoundedBox
+          args={[0.58, 0.36, 0.018]}
+          radius={0.008}
+          material={materials.titanium}
+        />
+        <mesh position={[0, 0, 0.011]}>
+          <planeGeometry args={[0.55, 0.34]} />
+          <meshStandardMaterial
+            map={codeCardTextures.api}
+            roughness={0.22}
+            metalness={0.05}
+          />
         </mesh>
       </group>
 
-      {/* === FLOATING HOLOGRAPHIC ARCHITECTURE SHARD (RIGHT) === */}
+      {/* === REAL HIGH-DPI FLOATING TOPOLOGY CARD (RIGHT) === */}
       <group
         ref={holoRightRef}
-        position={[1.14, 0.32, 0.08]}
-        rotation={[-0.04, -0.45, 0.03]}
+        position={[1.02, 0.18, 0.18]}
+        rotation={[-0.03, -0.36, 0.02]}
       >
-        <mesh material={materials.holoGlass}>
-          <boxGeometry args={[0.52, 0.32, 0.012]} />
-        </mesh>
-        <mesh position={[0, 0.16, 0.008]} material={materials.emissivePurple}>
-          <boxGeometry args={[0.52, 0.01, 0.006]} />
-        </mesh>
-        {/* Mini node topology blocks */}
-        <mesh position={[-0.14, 0.04, 0.01]} material={materials.emissiveCyan}>
-          <boxGeometry args={[0.09, 0.09, 0.008]} />
-        </mesh>
-        <mesh position={[0, 0.04, 0.01]} material={materials.emissiveBlue}>
-          <boxGeometry args={[0.09, 0.09, 0.008]} />
-        </mesh>
-        <mesh position={[0.14, 0.04, 0.01]} material={materials.emissivePurple}>
-          <boxGeometry args={[0.09, 0.09, 0.008]} />
-        </mesh>
-        <mesh position={[0, -0.08, 0.01]} material={materials.emissiveCyan}>
-          <boxGeometry args={[0.36, 0.014, 0.005]} />
+        <RoundedBox
+          args={[0.58, 0.36, 0.018]}
+          radius={0.008}
+          material={materials.titanium}
+        />
+        <mesh position={[0, 0, 0.011]}>
+          <planeGeometry args={[0.55, 0.34]} />
+          <meshStandardMaterial
+            map={codeCardTextures.arch}
+            roughness={0.22}
+            metalness={0.05}
+          />
         </mesh>
       </group>
     </group>
@@ -654,10 +904,10 @@ export function DeveloperCharacter({
     }
 
     const t = state.clock.elapsedTime;
-    const targetRotY = state.pointer.x * 0.24 + Math.sin(t * 0.45) * 0.06;
-    const targetRotX = -state.pointer.y * 0.08 + scrollProgress * 0.18;
-    const targetPosY = Math.sin(t * 0.9) * 0.05 - scrollProgress * 0.95;
-    const targetPosZ = -scrollProgress * 0.6;
+    const targetRotY = state.pointer.x * 0.22 + Math.sin(t * 0.45) * 0.05;
+    const targetRotX = -state.pointer.y * 0.07 + scrollProgress * 0.16;
+    const targetPosY = Math.sin(t * 0.95) * 0.045 - scrollProgress * 0.9;
+    const targetPosZ = -scrollProgress * 0.55;
 
     rigRef.current.rotation.y = THREE.MathUtils.lerp(
       rigRef.current.rotation.y,
@@ -684,9 +934,9 @@ export function DeveloperCharacter({
   return (
     <group ref={rigRef} scale={scale}>
       <Float
-        speed={reducedMotion ? 0 : 1.4}
-        rotationIntensity={reducedMotion ? 0 : 0.08}
-        floatIntensity={reducedMotion ? 0 : 0.22}
+        speed={reducedMotion ? 0 : 1.35}
+        rotationIntensity={reducedMotion ? 0 : 0.06}
+        floatIntensity={reducedMotion ? 0 : 0.18}
       >
         {modelUrl ? (
           <Suspense

@@ -17,8 +17,8 @@ const geistMono = Geist_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#08090D",
-  colorScheme: "dark",
+  themeColor: "#F8FAFC",
+  colorScheme: "light",
 };
 
 export const metadata: Metadata = {
@@ -87,12 +87,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#08090D] text-[#F5F5F7] flex flex-col">
+      <body className="flex min-h-full flex-col bg-[#F8FAFC] text-[#0B0E17]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:border focus:border-[#58E6FF] focus:bg-[#08090D] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-[#58E6FF]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:border focus:border-[#0284C7] focus:bg-white focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-[#0284C7] focus:shadow-lg"
         >
           Skip to main content
         </a>

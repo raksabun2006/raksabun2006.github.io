@@ -34,11 +34,11 @@ export type TechButtonProps = LinkButtonProps | NativeButtonProps;
 
 const VARIANT_STYLES: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#58E6FF]/12 text-[#F5F5F7] border border-[#58E6FF]/60 hover:bg-[#58E6FF]/22 hover:border-[#58E6FF] hover:shadow-[0_0_24px_rgba(88,230,255,0.28)]",
+    "bg-[#0B0E17] text-white border border-[#0B0E17] hover:bg-[#0284C7] hover:border-[#0284C7] hover:shadow-[0_10px_28px_-8px_rgba(2,132,199,0.5)]",
   secondary:
-    "bg-[#111319]/85 text-[#F5F5F7] border border-white/15 hover:border-[#9B70FF]/80 hover:bg-[#9B70FF]/12 hover:shadow-[0_0_24px_rgba(155,112,255,0.22)]",
+    "bg-white/90 text-[#0B0E17] border border-slate-900/15 hover:border-[#7C3AED] hover:text-[#7C3AED] hover:bg-white hover:shadow-[0_10px_24px_-10px_rgba(124,58,237,0.28)]",
   ghost:
-    "bg-transparent text-[#A1A6B4] border border-transparent hover:text-[#F5F5F7] hover:border-white/15 hover:bg-white/[0.04]",
+    "bg-transparent text-[#475569] border border-transparent hover:text-[#0B0E17] hover:border-slate-900/15 hover:bg-slate-900/[0.04]",
 };
 
 const SIZE_STYLES: Record<ButtonSize, string> = {
@@ -67,11 +67,11 @@ export function TechButton(props: TechButtonProps) {
     <>
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -top-px -left-px h-2 w-2 border-t border-l border-[#58E6FF] opacity-70 transition-opacity duration-300 group-hover:opacity-100"
+        className="pointer-events-none absolute -top-px -left-px h-2 w-2 border-t border-l border-[#0284C7] opacity-80 transition-opacity duration-300 group-hover:opacity-100"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -right-px -bottom-px h-2 w-2 border-r border-b border-[#9B70FF] opacity-70 transition-opacity duration-300 group-hover:opacity-100"
+        className="pointer-events-none absolute -right-px -bottom-px h-2 w-2 border-r border-b border-[#7C3AED] opacity-80 transition-opacity duration-300 group-hover:opacity-100"
       />
     </>
   );

@@ -8,7 +8,7 @@ import { ScrollProgress } from "@/components/animations/ScrollProgress";
 
 export default function HomePage() {
   return (
-    <main className="relative bg-[#08090D]">
+    <main className="relative bg-[#F8FAFC]">
       <ScrollProgress />
       <Hero />
       <About />

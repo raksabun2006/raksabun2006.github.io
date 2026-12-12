@@ -23,7 +23,8 @@ export function ScrollProgress() {
       const scrollTop = window.scrollY;
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+      const pct =
+        docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
       setProgress(pct);
 
       const viewportMid = window.scrollY + window.innerHeight * 0.35;
@@ -55,15 +56,15 @@ export function ScrollProgress() {
       className="pointer-events-none fixed right-4 bottom-8 z-40 hidden flex-col items-center gap-4 xl:flex"
     >
       {/* Active section vertical readout */}
-      <div className="font-mono text-[10px] tracking-[0.26em] text-[#A1A6B4] [writing-mode:vertical-rl]">
+      <div className="font-mono text-[10px] font-medium tracking-[0.26em] text-[#64748B] [writing-mode:vertical-rl]">
         {activeSection.label}
       </div>
 
       {/* Section indicator dots + vertical track */}
       <div className="pointer-events-auto relative flex flex-col items-center gap-2.5 py-2">
-        <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-white/10">
+        <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-slate-900/12">
           <div
-            className="w-full bg-gradient-to-b from-[#58E6FF] via-[#527BFF] to-[#9B70FF] transition-all duration-150"
+            className="w-full bg-gradient-to-b from-[#0284C7] via-[#2563EB] to-[#7C3AED] transition-all duration-150"
             style={{ height: `${Math.round(progress * 100)}%` }}
           />
         </div>
@@ -80,8 +81,8 @@ export function ScrollProgress() {
               className={cn(
                 "relative z-10 h-2 w-2 border transition-all duration-200 cursor-pointer",
                 isActive
-                  ? "scale-125 border-[#58E6FF] bg-[#58E6FF] shadow-[0_0_10px_#58E6FF]"
-                  : "border-white/25 bg-[#08090D] hover:border-[#58E6FF]/70"
+                  ? "scale-125 border-[#0284C7] bg-[#0284C7] shadow-[0_0_8px_rgba(2,132,199,0.55)]"
+                  : "border-slate-900/25 bg-white hover:border-[#0284C7]"
               )}
             />
           );
@@ -97,14 +98,14 @@ export function ScrollProgress() {
             ? "Scroll back to top"
             : "Scroll to next section"
         }
-        className="pointer-events-auto group flex flex-col items-center gap-2 border border-white/10 bg-[#111319]/80 px-2 py-2.5 backdrop-blur-md transition-colors hover:border-[#58E6FF]/60 cursor-pointer"
+        className="pointer-events-auto group flex flex-col items-center gap-2 border border-slate-900/12 bg-white/90 px-2 py-2.5 shadow-sm backdrop-blur-md transition-colors hover:border-[#0284C7] cursor-pointer"
       >
-        <span className="font-mono text-[9px] tracking-[0.26em] text-[#A1A6B4] transition-colors group-hover:text-[#58E6FF] [writing-mode:vertical-rl]">
+        <span className="font-mono text-[9px] font-medium tracking-[0.26em] text-[#475569] transition-colors group-hover:text-[#0284C7] [writing-mode:vertical-rl]">
           {activeId === "contact" ? "TOP" : "SCROLL"}
         </span>
         <ArrowDown
           className={cn(
-            "h-3.5 w-3.5 text-[#58E6FF] transition-transform duration-300",
+            "h-3.5 w-3.5 text-[#0284C7] transition-transform duration-300",
             activeId === "contact"
               ? "rotate-180 group-hover:-translate-y-0.5"
               : "animate-bounce group-hover:translate-y-0.5"

@@ -5,22 +5,29 @@ import { TechButton } from "@/components/ui/Button";
 import { Reveal } from "@/components/animations/Reveal";
 
 export function Contact() {
-  const { contact, githubUrl, githubHandle, portfolioUrl, portfolioDisplay, email, location } =
-    SITE_PROFILE;
+  const {
+    contact,
+    githubUrl,
+    githubHandle,
+    portfolioUrl,
+    portfolioDisplay,
+    email,
+    location,
+  } = SITE_PROFILE;
 
   return (
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative overflow-hidden border-t border-white/[0.06] bg-[#08090D] py-24 sm:py-28 lg:py-36"
+      className="relative overflow-hidden border-t border-slate-900/[0.07] bg-white py-24 sm:py-28 lg:py-36"
     >
-      {/* Subtle architectural glow */}
+      {/* Subtle architectural sky/violet studio bloom */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 h-[420px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[130px]"
+        className="pointer-events-none absolute top-1/2 left-1/2 h-[420px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[120px]"
         style={{
           background:
-            "radial-gradient(circle, rgba(88,230,255,0.14) 0%, rgba(155,112,255,0.12) 48%, transparent 75%)",
+            "radial-gradient(circle, rgba(2,132,199,0.12) 0%, rgba(124,58,237,0.10) 48%, transparent 75%)",
         }}
       />
 
@@ -30,19 +37,19 @@ export function Contact() {
             <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
               {/* Left: Call to action headline */}
               <div className="lg:col-span-7">
-                <div className="mb-4 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.26em] text-[#58E6FF]">
-                  <span className="h-1.5 w-1.5 bg-[#58E6FF] shadow-[0_0_10px_#58E6FF]" />
+                <div className="mb-4 flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-[0.26em] text-[#0284C7]">
+                  <span className="h-1.5 w-1.5 bg-[#0284C7] shadow-[0_0_8px_rgba(2,132,199,0.55)]" />
                   <span>{contact.eyebrow}</span>
                 </div>
 
                 <h2
                   id="contact-heading"
-                  className="text-3xl font-bold tracking-[-0.03em] text-[#F5F5F7] sm:text-5xl lg:text-[3.4rem] lg:leading-[1.02]"
+                  className="text-3xl font-bold tracking-[-0.03em] text-[#0B0E17] sm:text-5xl lg:text-[3.4rem] lg:leading-[1.02]"
                 >
                   {contact.title}
                 </h2>
 
-                <p className="mt-5 max-w-xl text-base leading-relaxed text-[#A1A6B4]">
+                <p className="mt-5 max-w-xl text-base leading-relaxed text-[#475569]">
                   {contact.description}
                 </p>
 
@@ -89,61 +96,61 @@ export function Contact() {
                   href={githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between border border-white/[0.08] bg-[#08090D]/90 p-4 transition-colors hover:border-[#58E6FF]/60"
+                  className="group flex items-center justify-between border border-slate-900/[0.09] bg-[#F8FAFC] p-4 transition-colors hover:border-[#0284C7] hover:bg-white"
                 >
                   <div className="flex items-center gap-3.5">
-                    <div className="flex h-10 w-10 items-center justify-center border border-white/10 bg-[#111319] text-[#58E6FF]">
+                    <div className="flex h-10 w-10 items-center justify-center border border-slate-900/10 bg-white text-[#0284C7]">
                       <GitHubIcon className="h-4.5 w-4.5" />
                     </div>
                     <div>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#666C7C]">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#64748B]">
                         GITHUB PROFILE
                       </p>
-                      <p className="mt-0.5 font-mono text-xs text-[#F5F5F7] group-hover:text-[#58E6FF]">
+                      <p className="mt-0.5 font-mono text-xs font-medium text-[#0B0E17] group-hover:text-[#0284C7]">
                         github.com/{githubHandle}
                       </p>
                     </div>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 text-[#666C7C] transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#58E6FF]" />
+                  <ArrowUpRight className="h-4 w-4 text-[#64748B] transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#0284C7]" />
                 </a>
 
                 <a
                   href={portfolioUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between border border-white/[0.08] bg-[#08090D]/90 p-4 transition-colors hover:border-[#9B70FF]/60"
+                  className="group flex items-center justify-between border border-slate-900/[0.09] bg-[#F8FAFC] p-4 transition-colors hover:border-[#7C3AED] hover:bg-white"
                 >
                   <div className="flex items-center gap-3.5">
-                    <div className="flex h-10 w-10 items-center justify-center border border-white/10 bg-[#111319] text-[#9B70FF]">
+                    <div className="flex h-10 w-10 items-center justify-center border border-slate-900/10 bg-white text-[#7C3AED]">
                       <Globe className="h-4.5 w-4.5" />
                     </div>
                     <div>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#666C7C]">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#64748B]">
                         PORTFOLIO DOMAIN
                       </p>
-                      <p className="mt-0.5 font-mono text-xs text-[#F5F5F7] group-hover:text-[#9B70FF]">
+                      <p className="mt-0.5 font-mono text-xs font-medium text-[#0B0E17] group-hover:text-[#7C3AED]">
                         {portfolioUrl}
                       </p>
                     </div>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 text-[#666C7C] transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#9B70FF]" />
+                  <ArrowUpRight className="h-4 w-4 text-[#64748B] transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#7C3AED]" />
                 </a>
 
-                <div className="flex items-center justify-between border border-white/[0.08] bg-[#08090D]/90 p-4">
+                <div className="flex items-center justify-between border border-slate-900/[0.09] bg-[#F8FAFC] p-4">
                   <div className="flex items-center gap-3.5">
-                    <div className="flex h-10 w-10 items-center justify-center border border-white/10 bg-[#111319] text-[#FF806B]">
+                    <div className="flex h-10 w-10 items-center justify-center border border-slate-900/10 bg-white text-[#EA580C]">
                       <MapPin className="h-4.5 w-4.5" />
                     </div>
                     <div>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#666C7C]">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#64748B]">
                         BASE LOCATION
                       </p>
-                      <p className="mt-0.5 font-mono text-xs text-[#F5F5F7]">
+                      <p className="mt-0.5 font-mono text-xs font-medium text-[#0B0E17]">
                         {location}
                       </p>
                     </div>
                   </div>
-                  <span className="font-mono text-[10px] text-[#666C7C]">
+                  <span className="font-mono text-[10px] font-medium text-[#64748B]">
                     UTC+7
                   </span>
                 </div>

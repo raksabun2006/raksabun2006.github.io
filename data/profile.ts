@@ -5,6 +5,14 @@ export interface HeroFocusArea {
   accent: "cyan" | "blue" | "purple" | "orange";
 }
 
+export interface HeroPillar {
+  code: string;
+  word: string;
+  tag: string;
+  meaning: string;
+  accent: "cyan" | "blue" | "purple";
+}
+
 export interface SiteProfile {
   brand: string;
   fullName: string;
@@ -38,6 +46,7 @@ export interface SiteProfile {
     summary: string;
     subHeadline: string;
     headlineLines: [string, string, string];
+    headlinePillars: [HeroPillar, HeroPillar, HeroPillar];
     focusAreas: HeroFocusArea[];
   };
   about: {
@@ -73,8 +82,34 @@ export const SITE_PROFILE: SiteProfile = {
     role: "BACKEND DEVELOPER",
     summary:
       "I build reliable backend systems, scalable APIs, and modern digital experiences using Java, Spring Boot, and cloud technologies.",
-    subHeadline: "ENGINEERING THE DIGITAL FUTURE",
-    headlineLines: ["BUILD.", "CREATE.", "INNOVATE."],
+    subHeadline: "ENGINEERED WITH PURPOSE",
+    headlineLines: ["CODE.", "SCALE.", "IMPACT."],
+    headlinePillars: [
+      {
+        code: "01",
+        word: "CODE",
+        tag: "CLEAN ARCHITECTURE",
+        meaning:
+          "Structured Java, Spring Boot & TypeScript systems built for clarity and longevity.",
+        accent: "cyan",
+      },
+      {
+        code: "02",
+        word: "SCALE",
+        tag: "RESILIENT SYSTEMS",
+        meaning:
+          "Reliable PostgreSQL schemas, secure REST APIs, and cloud infrastructure ready to grow.",
+        accent: "blue",
+      },
+      {
+        code: "03",
+        word: "IMPACT",
+        tag: "REAL-WORLD VALUE",
+        meaning:
+          "Turning complex backend engineering into dependable software people trust every day.",
+        accent: "purple",
+      },
+    ],
     focusAreas: [
       {
         id: "backend",

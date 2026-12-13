@@ -3,36 +3,53 @@
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-interface Particle {
+interface MeshNode {
   x: number;
   y: number;
   vx: number;
   vy: number;
   size: number;
-  alpha: number;
   color: string;
 }
 
-const PARTICLE_COLORS = ["#0284C7", "#2563EB", "#7C3AED", "#EA580C", "#0B0E17"];
+const NODE_COLORS = ["#0284C7", "#2563EB", "#7C3AED", "#EA580C", "#0B0E17"];
 
 export function BackgroundGrid() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const spotlightRef = useRef<HTMLDivElement | null>(null);
+  const coordRef = useRef<HTMLSpanElement | null>(null);
+  const pointerRef = useRef({ x: -9999, y: -9999, active: false });
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     if (reducedMotion) return;
 
     const handlePointerMove = (e: PointerEvent) => {
-      if (!spotlightRef.current) return;
-      spotlightRef.current.style.setProperty("--mx", `${e.clientX}px`);
-      spotlightRef.current.style.setProperty("--my", `${e.clientY}px`);
+      pointerRef.current.x = e.clientX;
+      pointerRef.current.y = e.clientY;
+      pointerRef.current.active = true;
+
+      if (spotlightRef.current) {
+        spotlightRef.current.style.setProperty("--mx", `${e.clientX}px`);
+        spotlightRef.current.style.setProperty("--my", `${e.clientY}px`);
+      }
+      if (coordRef.current) {
+        const rx = String(Math.round(e.clientX)).padStart(4, "0");
+        const ry = String(Math.round(e.clientY)).padStart(4, "0");
+        coordRef.current.textContent = `X:${rx} // Y:${ry}`;
+      }
     };
 
-    window.addEventListener("pointermove", handlePointerMove, {
-      passive: true,
-    });
-    return () => window.removeEventListener("pointermove", handlePointerMove);
+    const handlePointerLeave = () => {
+      pointerRef.current.active = false;
+    };
+
+    window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    window.addEventListener("pointerleave", handlePointerLeave);
+    return () => {
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointerleave", handlePointerLeave);
+    };
   }, [reducedMotion]);
 
   useEffect(() => {
@@ -57,15 +74,14 @@ export function BackgroundGrid() {
 
     resize();
 
-    const count = width < 768 ? 18 : 34;
-    const particles: Particle[] = Array.from({ length: count }, (_, idx) => ({
+    const count = width < 768 ? 22 : 44;
+    const nodes: MeshNode[] = Array.from({ length: count }, (_, idx) => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.2,
-      vy: (Math.random() - 0.5) * 0.16 - 0.04,
-      size: Math.random() * 1.8 + 0.8,
-      alpha: Math.random() * 0.35 + 0.12,
-      color: PARTICLE_COLORS[idx % PARTICLE_COLORS.length],
+      vx: (Math.random() - 0.5) * 0.24,
+      vy: (Math.random() - 0.5) * 0.2 - 0.03,
+      size: Math.random() * 1.8 + 1.1,
+      color: NODE_COLORS[idx % NODE_COLORS.length],
     }));
 
     const render = () => {
@@ -76,18 +92,56 @@ export function BackgroundGrid() {
 
       ctx.clearRect(0, 0, width, height);
 
-      for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
+      const rect = canvas.getBoundingClientRect();
+      const px = pointerRef.current.x - rect.left;
+      const py = pointerRef.current.y - rect.top;
+      const pointerActive =
+        pointerRef.current.active && py >= -40 && py <= height + 40;
 
-        if (p.x < -10) p.x = width + 10;
-        if (p.x > width + 10) p.x = -10;
-        if (p.y < -10) p.y = height + 10;
-        if (p.y > height + 10) p.y = -10;
+      // Update nodes & draw subtle cursor-reactive microservice constellation
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        n.x += n.vx;
+        n.y += n.vy;
 
-        ctx.globalAlpha = p.alpha;
-        ctx.fillStyle = p.color;
-        ctx.fillRect(p.x, p.y, p.size, p.size);
+        if (n.x < -12) n.x = width + 12;
+        if (n.x > width + 12) n.x = -12;
+        if (n.y < -12) n.y = height + 12;
+        if (n.y > height + 12) n.y = -12;
+
+        // Subtle node-to-node links near cursor
+        if (pointerActive) {
+          const dMouse = Math.hypot(n.x - px, n.y - py);
+          if (dMouse < 185) {
+            const alpha = (1 - dMouse / 185) * 0.28;
+            ctx.strokeStyle = `rgba(2, 132, 199, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(px, py);
+            ctx.stroke();
+
+            // Connect nearby sibling nodes inside the cursor aura
+            for (let j = i + 1; j < nodes.length; j++) {
+              const m = nodes[j];
+              const dPair = Math.hypot(n.x - m.x, n.y - m.y);
+              if (dPair < 130) {
+                const pairAlpha = (1 - dPair / 130) * (1 - dMouse / 185) * 0.26;
+                ctx.strokeStyle = `rgba(124, 58, 237, ${pairAlpha.toFixed(3)})`;
+                ctx.beginPath();
+                ctx.moveTo(n.x, n.y);
+                ctx.lineTo(m.x, m.y);
+                ctx.stroke();
+              }
+            }
+          }
+        }
+
+        // Crisp square node glyph
+        ctx.globalAlpha = 0.42;
+        ctx.fillStyle = n.color;
+        ctx.fillRect(n.x - n.size / 2, n.y - n.size / 2, n.size, n.size);
+        ctx.globalAlpha = 1;
       }
 
       animationFrameId = window.requestAnimationFrame(render);
@@ -117,12 +171,12 @@ export function BackgroundGrid() {
           className="absolute inset-0 transition-opacity duration-300"
           style={{
             background:
-              "radial-gradient(520px circle at var(--mx, 50%) var(--my, 45%), rgba(14,165,233,0.11), rgba(124,58,237,0.06) 40%, transparent 72%)",
+              "radial-gradient(540px circle at var(--mx, 50%) var(--my, 45%), rgba(14,165,233,0.12), rgba(124,58,237,0.06) 42%, transparent 72%)",
           }}
         />
       ) : null}
 
-      {/* Central luminous halo framing the 3D sculpture */}
+      {/* Central luminous studio bloom framing the 3D sculpture */}
       <div
         className="animate-pulse-slow absolute top-[14%] left-1/2 h-[500px] w-[500px] -translate-x-1/2 rounded-full blur-[100px] sm:h-[620px] sm:w-[620px]"
         style={{
@@ -159,11 +213,21 @@ export function BackgroundGrid() {
       <div className="absolute bottom-6 left-6 hidden h-6 w-6 border-b-2 border-l-2 border-[#EA580C]/55 lg:block" />
       <div className="absolute right-6 bottom-6 hidden h-6 w-6 border-r-2 border-b-2 border-[#0284C7]/60 lg:block" />
 
-      {/* Lightweight particle canvas */}
+      {/* Live cursor spatial telemetry coordinate in bottom-left margin */}
+      {!reducedMotion ? (
+        <span
+          ref={coordRef}
+          className="absolute bottom-2.5 left-10 hidden font-mono text-[9px] tracking-[0.24em] text-[#94A3B8] lg:block"
+        >
+          X:0000 // Y:0000
+        </span>
+      ) : null}
+
+      {/* Interactive constellation canvas */}
       {!reducedMotion ? (
         <canvas
           ref={canvasRef}
-          className="absolute inset-0 h-full w-full opacity-75"
+          className="absolute inset-0 h-full w-full opacity-90"
         />
       ) : null}
 

@@ -114,37 +114,69 @@ export function About() {
                       stroke="rgba(15,23,42,0.06)"
                       strokeWidth="1"
                     />
-                    {/* Connector traces */}
+                    {/* Connector traces with live animated request packets */}
                     <path
+                      id="trace-web"
                       d="M90 52 L145 52 L145 115 L155 115"
                       stroke="#0284C7"
                       strokeOpacity="0.7"
                       strokeWidth="1.5"
                     />
                     <path
+                      id="trace-mobile"
                       d="M90 178 L145 178 L145 115 L155 115"
                       stroke="#7C3AED"
                       strokeOpacity="0.7"
                       strokeWidth="1.5"
                     />
                     <path
+                      id="trace-db"
                       d="M235 115 L268 115 L268 52 L285 52"
                       stroke="#2563EB"
                       strokeOpacity="0.75"
                       strokeWidth="1.5"
                     />
                     <path
+                      id="trace-cache"
                       d="M235 115 L285 115"
                       stroke="#0284C7"
                       strokeOpacity="0.8"
                       strokeWidth="1.5"
                     />
                     <path
+                      id="trace-cloud"
                       d="M235 115 L268 115 L268 178 L285 178"
                       stroke="#EA580C"
                       strokeOpacity="0.7"
                       strokeWidth="1.5"
                     />
+
+                    {/* Animated live data packets traversing the backend graph */}
+                    <circle r="3" fill="#0284C7">
+                      <animateMotion dur="2.4s" repeatCount="indefinite">
+                        <mpath href="#trace-web" />
+                      </animateMotion>
+                    </circle>
+                    <circle r="3" fill="#7C3AED">
+                      <animateMotion dur="2.8s" begin="0.8s" repeatCount="indefinite">
+                        <mpath href="#trace-mobile" />
+                      </animateMotion>
+                    </circle>
+                    <circle r="3" fill="#2563EB">
+                      <animateMotion dur="2.2s" begin="0.4s" repeatCount="indefinite">
+                        <mpath href="#trace-db" />
+                      </animateMotion>
+                    </circle>
+                    <circle r="3" fill="#0284C7">
+                      <animateMotion dur="1.8s" begin="1.1s" repeatCount="indefinite">
+                        <mpath href="#trace-cache" />
+                      </animateMotion>
+                    </circle>
+                    <circle r="3" fill="#EA580C">
+                      <animateMotion dur="2.6s" begin="0.6s" repeatCount="indefinite">
+                        <mpath href="#trace-cloud" />
+                      </animateMotion>
+                    </circle>
 
                     {/* Left nodes: Clients */}
                     <rect

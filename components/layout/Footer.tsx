@@ -82,7 +82,7 @@ export function Footer() {
             {" // "}
             {SITE_PROFILE.brand}
           </span>
-          <span>BUILD. CREATE. INNOVATE.</span>
+          <span>CODE. SCALE. IMPACT.</span>
         </div>
       </div>
     </footer>

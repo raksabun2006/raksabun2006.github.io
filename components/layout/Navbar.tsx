@@ -15,12 +15,18 @@ export function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === "/" || pathname === "";
   const [scrolled, setScrolled] = useState(false);
+  const [scrollPct, setScrollPct] = useState(0);
   const [activeSection, setActiveSection] = useState("home");
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 24);
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      setScrollPct(
+        docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0
+      );
 
       if (!isHome) return;
       const mid = window.scrollY + window.innerHeight * 0.3;
@@ -221,6 +227,16 @@ export function Navbar() {
           </motion.nav>
         ) : null}
       </AnimatePresence>
+      {/* Iridescent top scroll-progress hairline */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-transparent"
+      >
+        <div
+          className="h-full bg-gradient-to-r from-[#0284C7] via-[#2563EB] to-[#7C3AED] transition-[width] duration-100 ease-out"
+          style={{ width: `${scrollPct}%` }}
+        />
+      </div>
     </header>
   );
 }

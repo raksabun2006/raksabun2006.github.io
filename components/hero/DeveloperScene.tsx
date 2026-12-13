@@ -14,12 +14,17 @@ import {
   Lightformer,
   Sparkles,
 } from "@react-three/drei";
-import { DeveloperCharacter } from "./DeveloperCharacter";
+import {
+  DeveloperCharacter,
+  type DeveloperMode,
+} from "./DeveloperCharacter";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { SITE_PROFILE } from "@/data/profile";
 
 interface DeveloperSceneProps {
   scrollProgressRef?: MutableRefObject<number>;
+  mode?: DeveloperMode;
+  onCycleMode?: () => void;
 }
 
 class CanvasErrorBoundary extends Component<
@@ -196,7 +201,11 @@ function detectWebGLSupport(): boolean {
   }
 }
 
-export function DeveloperScene({ scrollProgressRef }: DeveloperSceneProps) {
+export function DeveloperScene({
+  scrollProgressRef,
+  mode = "architect",
+  onCycleMode,
+}: DeveloperSceneProps) {
   const reducedMotion = useReducedMotion();
   const [webglReady] = useState<boolean>(() => detectWebGLSupport());
   const [characterScale, setCharacterScale] = useState(0.96);
@@ -290,6 +299,8 @@ export function DeveloperScene({ scrollProgressRef }: DeveloperSceneProps) {
             reducedMotion={reducedMotion}
             scrollProgressRef={scrollProgressRef}
             scale={characterScale}
+            mode={mode}
+            onCycleMode={onCycleMode}
           />
 
           {!reducedMotion ? (

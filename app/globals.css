@@ -121,30 +121,33 @@ body {
   border-right: 1.5px solid rgba(124, 58, 237, 0.8);
 }
 
-/* Display typography architectural outline strokes on white */
+/* Display typography crisp architectural outline strokes on white */
 .text-stroke-cyan {
   color: transparent;
   -webkit-text-stroke: 1.5px #0284c7;
-  text-shadow:
-    0 6px 26px rgba(2, 132, 199, 0.16),
-    0 0 1px rgba(2, 132, 199, 0.25);
 }
 
 .text-stroke-purple {
   color: transparent;
   -webkit-text-stroke: 1.5px #7c3aed;
-  text-shadow:
-    0 6px 26px rgba(124, 58, 237, 0.16),
-    0 0 1px rgba(124, 58, 237, 0.25);
+}
+
+.text-stroke-obsidian {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #0b0e17;
 }
 
 @media (min-width: 1024px) {
   .text-stroke-cyan {
-    -webkit-text-stroke: 2px #0284c7;
+    -webkit-text-stroke: 1.85px #0284c7;
   }
 
   .text-stroke-purple {
-    -webkit-text-stroke: 2px #7c3aed;
+    -webkit-text-stroke: 1.85px #7c3aed;
+  }
+
+  .text-stroke-obsidian {
+    -webkit-text-stroke: 1.85px #0b0e17;
   }
 }
 

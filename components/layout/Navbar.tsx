@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight, Code2 } from "lucide-react";
 import { GitHubIcon } from "@/components/ui/GitHubIcon";
 import { AnimatePresence, motion } from "motion/react";
 import { NAV_ITEMS, SITE_PROFILE } from "@/data/profile";
@@ -82,8 +82,11 @@ export function Navbar() {
           aria-label="RAKSA.DEV Home"
           className="group flex items-center gap-3"
         >
-          <span className="relative flex h-7 w-7 items-center justify-center border border-[#0284C7]/45 bg-white shadow-xs transition-colors group-hover:border-[#0284C7]">
-            <span className="h-2 w-2 bg-[#0284C7] shadow-[0_0_8px_rgba(2,132,199,0.55)]" />
+          <span className="relative flex h-8 w-8 items-center justify-center border border-[#0284C7]/45 bg-white shadow-xs transition-all duration-200 group-hover:border-[#0284C7] group-hover:shadow-[0_6px_16px_-6px_rgba(2,132,199,0.4)]">
+            <Code2
+              strokeWidth={2.2}
+              className="h-4 w-4 text-[#0284C7] transition-transform duration-200 group-hover:scale-110"
+            />
             <span
               aria-hidden="true"
               className="absolute -top-px -right-px h-1.5 w-1.5 border-t border-r border-[#7C3AED]"

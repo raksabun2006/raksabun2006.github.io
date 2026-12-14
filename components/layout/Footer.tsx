@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUp, Globe, MapPin } from "lucide-react";
+import { ArrowUp, Code2, Globe, MapPin } from "lucide-react";
 import { GitHubIcon } from "@/components/ui/GitHubIcon";
 import { NAV_ITEMS, SITE_PROFILE } from "@/data/profile";
 import { scrollToHash } from "@/lib/animations";
@@ -14,8 +14,12 @@ export function Footer() {
           {/* Brand */}
           <div className="md:col-span-5">
             <div className="flex items-center gap-3">
-              <span className="flex h-6 w-6 items-center justify-center border border-[#0284C7]/50 bg-[#F8FAFC]">
-                <span className="h-1.5 w-1.5 bg-[#0284C7]" />
+              <span className="relative flex h-7 w-7 items-center justify-center border border-[#0284C7]/50 bg-[#F8FAFC]">
+                <Code2 strokeWidth={2.2} className="h-3.5 w-3.5 text-[#0284C7]" />
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-px -right-px h-1.5 w-1.5 border-t border-r border-[#7C3AED]"
+                />
               </span>
               <span className="font-mono text-sm font-semibold tracking-[0.24em] text-[#0B0E17]">
                 {SITE_PROFILE.brand}
